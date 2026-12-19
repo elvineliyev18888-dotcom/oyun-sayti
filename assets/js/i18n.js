@@ -73,3 +73,95 @@ window.I18N = {
     not_found: "Игра не найдена", rights: "Все права защищены."
   }
 };
+
+/* ---- Ana səhifənin yeni bölmələri ---- */
+Object.assign(window.I18N.az, {
+  nav_how: "Necə yükləmək", nav_faq: "Suallar",
+  hero_eyebrow: "Müstəqil oyun studiyası",
+  cta_games: "Oyunlara bax", cta_how: "Necə yükləmək?",
+  marquee: ["Müstəqil oyunlar", "Pulsuz yüklə", "AZ · EN · RU", "Windows üçün", "Yeni oyunlar yoldadır", "Öz hekayələrimiz"],
+  spotlight: "Önə çıxan",
+  how_title: "Necə yükləmək?", how_sub: "Üç addım. Quraşdırma və qeydiyyat yoxdur.",
+  steps: [
+    ["Oyunu seç", "Siyahıdan istədiyin oyunu seç və ya kartdakı düyməni bas."],
+    ["Yüklə düyməsini bas", "ZIP faylı dərhal kompüterinə yüklənməyə başlayır."],
+    ["Aç və oyna", "ZIP-i aç və içindəki .exe faylını işə sal. Hamısı budur."]
+  ],
+  smartscreen: "Windows “Windows protected your PC” pəncərəsi göstərsə, “More info” → “Run anyway” basın. Bu, yeni proqramlar üçün adi xəbərdarlıqdır.",
+  values_title: "Bizi fərqləndirən",
+  values: [
+    ["Öz hekayələrimiz", "Hər oyun sıfırdan, öz dünyası, atmosferi və süjeti ilə qurulur."],
+    ["Hamı üçün əlçatan", "Oyunlarımızın çoxu pulsuzdur, qalanları simvolik qiymətə."],
+    ["Doğma dildə", "Oyunlar Azərbaycan, ingilis və rus dillərində."]
+  ],
+  faq_title: "Tez-tez verilən suallar",
+  faq: [
+    ["Oyunlar həqiqətən pulsuzdur?", "Bəli. “Pulsuz” nişanı olan oyunlar tamamilə pulsuzdur: qeydiyyat, reklam və gizli ödəniş yoxdur. Pullu oyunlarda qiymət kartın üstündə yazılır."],
+    ["Hansı kompüterdə işləyir?", "Windows 10 və 11 (64-bit). Hər oyunun səhifəsində minimum və tövsiyə olunan sistem tələbləri göstərilib. Oyunlar telefonda işləmir."],
+    ["Windows xəbərdarlıq edir, nə edim?", "Yeni oyunlarda Windows SmartScreen “naməlum tərtibatçı” xəbərdarlığı göstərə bilər. “More info” → “Run anyway” basmaq kifayətdir."],
+    ["Oyunu necə silim?", "Oyun quraşdırılmır: açdığın qovluğu silmək kifayətdir."],
+    ["Xəta tapdım və ya təklifim var", "Əlaqə bölməsindəki ünvana yazın. Hər məktubu oxuyuruq və növbəti versiyalarda nəzərə alırıq."]
+  ],
+  foot_nav: "Keçidlər", foot_follow: "Bizi izləyin", to_top: "Yuxarı",
+  copy_link: "Linki kopyala", copied: "Kopyalandı!", install: "Necə işə salmaq", more_games: "Digər oyunlar"
+});
+Object.assign(window.I18N.en, {
+  nav_how: "How to download", nav_faq: "FAQ",
+  hero_eyebrow: "Independent game studio",
+  cta_games: "Browse games", cta_how: "How to download",
+  marquee: ["Independent games", "Free downloads", "AZ · EN · RU", "For Windows", "New games on the way", "Our own stories"],
+  spotlight: "Spotlight",
+  how_title: "How to download", how_sub: "Three steps. No installer, no sign-up.",
+  steps: [
+    ["Pick a game", "Choose a game from the list or press the button on its card."],
+    ["Press download", "The ZIP file starts downloading to your PC right away."],
+    ["Unzip and play", "Unzip the archive and run the .exe inside. That's it."]
+  ],
+  smartscreen: "If Windows shows “Windows protected your PC”, click “More info” → “Run anyway”. This is a normal warning for new software.",
+  values_title: "What makes us different",
+  values: [
+    ["Our own stories", "Every game is built from scratch with its own world, atmosphere and plot."],
+    ["Accessible to everyone", "Most of our games are free, the rest cost a symbolic price."],
+    ["In your language", "Games in Azerbaijani, English and Russian."]
+  ],
+  faq_title: "Frequently asked questions",
+  faq: [
+    ["Are the games really free?", "Yes. Games marked “Free” are completely free: no sign-up, no ads, no hidden payments. Paid games show their price on the card."],
+    ["Which PCs do they run on?", "Windows 10 and 11 (64-bit). Each game page lists minimum and recommended requirements. The games don't run on phones."],
+    ["Windows shows a warning. What do I do?", "For new games Windows SmartScreen may show an “unknown publisher” warning. Click “More info” → “Run anyway”."],
+    ["How do I uninstall a game?", "Nothing is installed: just delete the folder you unzipped."],
+    ["I found a bug or have an idea", "Write to the address in the Contact section. We read every message."]
+  ],
+  foot_nav: "Links", foot_follow: "Follow us", to_top: "Top",
+  copy_link: "Copy link", copied: "Copied!", install: "How to run", more_games: "More games"
+});
+Object.assign(window.I18N.ru, {
+  nav_how: "Как скачать", nav_faq: "Вопросы",
+  hero_eyebrow: "Независимая игровая студия",
+  cta_games: "Смотреть игры", cta_how: "Как скачать?",
+  marquee: ["Независимые игры", "Бесплатно", "AZ · EN · RU", "Для Windows", "Новые игры в пути", "Свои истории"],
+  spotlight: "Главное",
+  how_title: "Как скачать?", how_sub: "Три шага. Без установки и регистрации.",
+  steps: [
+    ["Выберите игру", "Выберите игру из списка или нажмите кнопку на её карточке."],
+    ["Нажмите «Скачать»", "ZIP-файл сразу начнёт загружаться на компьютер."],
+    ["Распакуйте и играйте", "Распакуйте архив и запустите .exe внутри. Вот и всё."]
+  ],
+  smartscreen: "Если Windows покажет «Windows protected your PC», нажмите «More info» → «Run anyway». Это обычное предупреждение для новых программ.",
+  values_title: "Чем мы отличаемся",
+  values: [
+    ["Свои истории", "Каждая игра создаётся с нуля — со своим миром, атмосферой и сюжетом."],
+    ["Доступно всем", "Большинство игр бесплатны, остальные — по символической цене."],
+    ["На вашем языке", "Игры на азербайджанском, английском и русском."]
+  ],
+  faq_title: "Частые вопросы",
+  faq: [
+    ["Игры действительно бесплатные?", "Да. Игры с меткой «Бесплатно» полностью бесплатны: без регистрации, рекламы и скрытых платежей. У платных игр цена указана на карточке."],
+    ["На каких компьютерах работают?", "Windows 10 и 11 (64-bit). На странице каждой игры указаны системные требования. На телефонах игры не работают."],
+    ["Windows показывает предупреждение. Что делать?", "Для новых игр SmartScreen может показать «неизвестный издатель». Нажмите «More info» → «Run anyway»."],
+    ["Как удалить игру?", "Игра не устанавливается: достаточно удалить распакованную папку."],
+    ["Нашёл ошибку или есть идея", "Напишите на адрес из раздела «Контакты». Мы читаем каждое письмо."]
+  ],
+  foot_nav: "Ссылки", foot_follow: "Подписывайтесь", to_top: "Наверх",
+  copy_link: "Копировать ссылку", copied: "Скопировано!", install: "Как запустить", more_games: "Другие игры"
+});

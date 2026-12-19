@@ -5,7 +5,9 @@
    ========================================================= */
 window.SITE = {
   // Studiyanın adı (giriş animasiyasında və menyuda görünür)
-  studioName: "QARA KÜLƏK",
+  studioName: "BLACKNIGHT",
+  // Ana səhifədəki böyük başlıq: ikinci hissə narıncı konturla yazılır
+  heroLines: ["BLACK", "NIGHT"],
   studioSub: "GAMES",
 
   // Saytın qısa şüarı

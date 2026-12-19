@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oyun</title>
-  <meta name="theme-color" content="#060708">
+  <meta name="theme-color" content="#05060a">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="game">
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
 
   <header class="nav">
     <div class="container nav-inner">
@@ -21,7 +22,9 @@
       </a>
       <nav class="nav-links">
         <a href="index.html#games" data-i18n="nav_games">Oyunlar</a>
+        <a href="index.html#how" data-i18n="nav_how">Necə yükləmək</a>
         <a href="index.html#about" data-i18n="nav_about">Studiya</a>
+        <a href="index.html#faq" data-i18n="nav_faq">Suallar</a>
         <a href="index.html#contact" data-i18n="nav_contact">Əlaqə</a>
       </nav>
       <div class="nav-right">
@@ -34,14 +37,29 @@
   <main id="game"></main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/img/favicon.svg" alt="" class="brand-mark">
-        <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
-      </a>
-      <div id="footer-dyn"></div>
+    <div class="container footer-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/favicon.svg" alt="" class="brand-mark">
+          <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+        </a>
+        <p class="tagline-dyn"></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_nav">Keçidlər</h4>
+        <ul class="foot-links">
+          <li><a href="index.html#games" data-i18n="nav_games">Oyunlar</a></li>
+          <li><a href="index.html#how" data-i18n="nav_how">Necə yükləmək</a></li>
+          <li><a href="index.html#about" data-i18n="nav_about">Studiya</a></li>
+          <li><a href="index.html#faq" data-i18n="nav_faq">Suallar</a></li>
+        </ul>
+      </div>
+      <div id="foot-follow"></div>
     </div>
+    <div class="container foot-bottom" id="footer-dyn"></div>
   </footer>
+
+  <button class="to-top" type="button" aria-label="Yuxarı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
   <div id="video-modal" class="modal" hidden>
     <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
