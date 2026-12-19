@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyunlar — müstəqil oyun studiyası</title>
+  <meta name="description" content="Müstəqil oyun studiyasının bütün oyunları: pulsuz yükləyin və ya bir kliklə alın.">
+  <meta property="og:title" content="Oyunlar">
+  <meta property="og:description" content="Müstəqil oyun studiyasının bütün oyunları.">
+  <meta property="og:image" content="games/last-shift/cover.jpg">
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="video" href="games/last-shift/preview.mp4">
+</head>
+<body data-page="home">
+
+  <!-- ================= GİRİŞ ANİMASİYASI ================= -->
+  <div id="splash" aria-hidden="true">
+    <div class="sp-panel sp-top"></div>
+    <div class="sp-panel sp-bot"></div>
+    <div class="sp-grid"></div>
+    <div class="sp-scan"></div>
+    <div class="sp-center">
+      <svg class="sp-mark" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="spg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb347"/>
+            <stop offset="1" stop-color="#ff5a1f"/>
+          </linearGradient>
+        </defs>
+        <path class="hex hex-a" d="M60 6 106 32v56L60 114 14 88V32z"/>
+        <path class="hex hex-b" d="M60 22 92 40v40L60 98 28 80V40z"/>
+        <path class="claw c1" d="M44 44 54 76"/>
+        <path class="claw c2" d="M57 40 67 78"/>
+        <path class="claw c3" d="M70 44 80 74"/>
+        <circle class="core" cx="60" cy="60" r="3"/>
+      </svg>
+      <div class="sp-name"></div>
+      <div class="sp-sub"></div>
+      <div class="sp-load">
+        <span class="sp-load-txt">YÜKLƏNİR</span>
+        <span class="sp-bar"><i></i></span>
+        <span class="sp-pct">000%</span>
+      </div>
+    </div>
+    <div class="sp-corner tl"></div><div class="sp-corner tr"></div><div class="sp-corner bl"></div><div class="sp-corner br"></div>
+    <div class="sp-skip">Keçmək üçün toxunun</div>
+  </div>
+
+  <!-- ================= MENYU ================= -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Ana səhifə">
+        <img src="assets/img/favicon.svg" alt="" class="brand-mark">
+        <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#games" data-i18n="nav_games">Oyunlar</a>
+        <a href="#about" data-i18n="nav_about">Studiya</a>
+        <a href="#contact" data-i18n="nav_contact">Əlaqə</a>
+      </nav>
+      <div class="nav-right">
+        <div id="lang-switch" class="lang-switch"></div>
+        <button class="nav-burger" type="button" aria-label="Menyu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Önə çıxan oyun -->
+    <section id="hero" class="hero"></section>
+
+    <!-- Bütün oyunlar -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-kicker">// 01</div>
+            <h2 data-i18n="games_title">Oyunlar</h2>
+            <p data-i18n="games_sub"></p>
+          </div>
+          <div id="filters" class="filters"></div>
+        </div>
+        <div id="grid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Studiya -->
+    <section id="about" class="section section-about">
+      <div class="container about">
+        <div class="rv">
+          <div class="sec-kicker">// 02</div>
+          <h2 data-i18n="about_title">Studiya haqqında</h2>
+          <p class="tagline-dyn about-tag"></p>
+          <p id="about-text" class="about-text"></p>
+        </div>
+        <div id="stats" class="stats rv"></div>
+      </div>
+    </section>
+
+    <!-- Əlaqə -->
+    <section id="contact" class="section section-contact" hidden>
+      <div class="container contact rv">
+        <div class="sec-kicker">// 03</div>
+        <h2 data-i18n="contact_title">Əlaqə</h2>
+        <p data-i18n="contact_sub"></p>
+        <div id="contact-dyn"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/favicon.svg" alt="" class="brand-mark">
+        <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+      </a>
+      <div id="footer-dyn"></div>
+    </div>
+  </footer>
+
+  <!-- Treyler pəncərəsi -->
+  <div id="video-modal" class="modal" hidden>
+    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
+    <div class="vm-box"></div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/games.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

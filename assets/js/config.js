@@ -1,0 +1,44 @@
+/* =========================================================
+   SAYTIN ÜMUMİ AYARLARI
+   Studiya adını, əlaqə məlumatlarını və sosial şəbəkələri
+   yalnız bu faylda dəyişin.
+   ========================================================= */
+window.SITE = {
+  // Studiyanın adı (giriş animasiyasında və menyuda görünür)
+  studioName: "QARA KÜLƏK",
+  studioSub: "GAMES",
+
+  // Saytın qısa şüarı
+  tagline: {
+    az: "Azərbaycanda hazırlanan müstəqil oyunlar",
+    en: "Independent games made in Azerbaijan",
+    ru: "Независимые игры из Азербайджана"
+  },
+
+  // "Studiya haqqında" bölməsinin mətni
+  about: {
+    az: "Biz kiçik müstəqil oyun studiyasıyıq. Hər oyunu sıfırdan, öz hekayəmiz və atmosferimizlə qururuq. Bəzi oyunlarımız pulsuzdur, bəziləri isə simvolik qiymətə satılır: bu pul növbəti oyunların hazırlanmasına gedir.",
+    en: "We are a small independent game studio. Every game is built from scratch with its own story and atmosphere. Some of our games are free, others cost a small price that funds the next ones.",
+    ru: "Мы — небольшая независимая игровая студия. Каждую игру создаём с нуля, со своей историей и атмосферой. Часть игр бесплатна, другие стоят символических денег, которые идут на создание следующих."
+  },
+
+  // Əlaqə e-poçtu (boş qalarsa göstərilmir)
+  email: "",
+
+  // Sosial şəbəkələr: linki boş olanlar saytda görünmür
+  socials: [
+    { name: "YouTube",   url: "" },
+    { name: "TikTok",    url: "" },
+    { name: "Instagram", url: "" },
+    { name: "Discord",   url: "" }
+  ],
+
+  // Dillər: ilk açılışda hansı dil seçilsin
+  defaultLang: "az",
+
+  // Giriş animasiyası:
+  //  "always"  – sayta hər girişdə göstərilir
+  //  "session" – brauzer tabında bir dəfə göstərilir (geri qayıdanda təkrarlanmır)
+  //  "off"     – göstərilmir
+  intro: "session"
+};

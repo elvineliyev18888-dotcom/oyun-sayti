@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyun</title>
+  <meta name="theme-color" content="#060708">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="game">
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Ana səhifə">
+        <img src="assets/img/favicon.svg" alt="" class="brand-mark">
+        <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#games" data-i18n="nav_games">Oyunlar</a>
+        <a href="index.html#about" data-i18n="nav_about">Studiya</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Əlaqə</a>
+      </nav>
+      <div class="nav-right">
+        <div id="lang-switch" class="lang-switch"></div>
+        <button class="nav-burger" type="button" aria-label="Menyu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="game"></main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/favicon.svg" alt="" class="brand-mark">
+        <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+      </a>
+      <div id="footer-dyn"></div>
+    </div>
+  </footer>
+
+  <div id="video-modal" class="modal" hidden>
+    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
+    <div class="vm-box"></div>
+  </div>
+
+  <div id="lightbox" class="modal lightbox" hidden>
+    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Əvvəlki">‹</button>
+    <img class="lb-img" alt="">
+    <button class="lb-nav lb-next" type="button" aria-label="Növbəti">›</button>
+    <div class="lb-count"></div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/games.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

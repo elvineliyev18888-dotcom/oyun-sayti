@@ -1,0 +1,4 @@
+# itch.io üçün hazırlanmış şəkil (GitHub-da lazım deyil)
+games/*/itch/
+# Python keş faylları
+__pycache__/
