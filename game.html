@@ -14,7 +14,15 @@
     gtag('js', new Date());
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP"></script>
-  <title>Oyun</title>
+  <title>Oyun — BLACKNIGHT</title>
+  <script>
+    // Statistika (Google Analytics) səhifə adını erkən oxuyur: oyunun adını dərhal yazırıq
+    (function () {
+      var id = new URLSearchParams(location.search).get("id") || "";
+      var names = { "last-shift": "SON NÖVBƏ" };
+      if (id) document.title = (names[id] || id) + " — BLACKNIGHT";
+    })();
+  </script>
   <meta name="theme-color" content="#05060a">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
