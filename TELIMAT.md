@@ -90,11 +90,16 @@ Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Az�
 ödəniş xidmətləri (Payriff, Epoint, bankların e-commerce xidməti) VÖEN, bankla müqavilə və
 ödənişi yoxlayan server tələb edir: statik sayt üçün sonraya saxlayın.
 
-## Saytı internetə çıxarmaq (pulsuz)
-Bu qovluq sadə statik saytdır, server lazım deyil:
-- **Netlify Drop** (app.netlify.com/drop): `oyun-sayti` qovluğunu brauzerə sürükləyin, sayt dərhal açılır.
-- **Cloudflare Pages** və ya **GitHub Pages**: eyni şəkildə, pulsuz.
-Öz domeninizi (məs. `studiyaadi.az`) sonradan bu xidmətlərə qoşmaq olar.
+## Sayt harada yerləşir (domen və host)
+- Ünvan: **https://blacknightgames.com** (www ilə də açılır, http avtomatik https-ə keçir).
+- Domen və host: **Porkbun** (Secure Static Hosting, Starter Yearly). İlk il $30 (domen daxil),
+  sonra hər il host $30 + domen $11.81. Yeniləmə tarixi: 21 dekabr 2027 (avtomatik yeniləmə açıqdır).
+- Porkbun hostu GitHub-dakı `oyun-sayti` layihəsinə qoşulub ("GitHub Connect", `main` budağı):
+  GitHub-a hər yeni dəyişiklik göndəriləndə sayt **özü yenilənir**, bir-iki dəqiqə çəkir.
+- Porkbun-a GitHub-da yalnız bu layihəni **oxumaq** icazəsi verilib.
+- Host limiti: hər fayl ən çox 40 MB, cəmi 2 GB. Oyunların ZIP faylları hosta qoyulmur:
+  pulsuz oyunlar GitHub Releases-dən, pullu oyunlar Gumroad-dan yüklənir.
+- HTTPS sertifikatını Porkbun özü verir və yeniləyir.
 
 ## Digər ayarlar (`assets/js/config.js`)
 - `studioName`, `studioSub`: studiyanın adı (giriş animasiyasında və menyuda).
