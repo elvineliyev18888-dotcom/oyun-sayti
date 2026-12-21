@@ -142,7 +142,7 @@
       foot.innerHTML = `
         <div class="foot-socials">${page === "game" ? socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("") : ""}</div>
         <div class="foot-copy">© ${new Date().getFullYear()} ${esc(SITE.studioName || "")} ${esc(SITE.studioSub || "")}. ${esc(ui("rights"))}</div>
-        <div class="foot-note">${esc(ui("stats_note"))}</div>`;
+        <div class="foot-note">${esc(ui("stats_note"))} <a href="privacy.html#${lang}">${esc(ui("privacy"))}</a></div>`;
     }
     const top = $(".to-top");
     if (top) top.setAttribute("aria-label", ui("to_top"));

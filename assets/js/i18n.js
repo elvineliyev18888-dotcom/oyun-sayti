@@ -208,6 +208,9 @@ Object.assign(window.I18N.ru, {
 });
 
 /* ---- Statistika qeydi (saytın aşağısında) ---- */
-window.I18N.az.stats_note = "Sayt ziyarət statistikası üçün Google Analytics istifadə edir. Reklam izləməsi yoxdur.";
-window.I18N.en.stats_note = "This site uses Google Analytics for visit statistics. No ad tracking.";
-window.I18N.ru.stats_note = "Сайт использует Google Analytics для статистики посещений. Без рекламного отслеживания.";
+window.I18N.az.stats_note = "Sayt statistika (Google Analytics) və reklam (Google AdSense) üçün cookie istifadə edir.";
+window.I18N.az.privacy = "Məxfilik siyasəti";
+window.I18N.en.stats_note = "This site uses cookies for statistics (Google Analytics) and ads (Google AdSense).";
+window.I18N.en.privacy = "Privacy policy";
+window.I18N.ru.stats_note = "Сайт использует cookie для статистики (Google Analytics) и рекламы (Google AdSense).";
+window.I18N.ru.privacy = "Политика конфиденциальности";
