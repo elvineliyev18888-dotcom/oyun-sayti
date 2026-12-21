@@ -118,6 +118,16 @@ gh api repos/elvineliyev18888-dotcom/oyun-sayti/releases --jq ".[].assets[] | {n
 ```
 **Gumroad** (pullu oyunlar): gumroad.com → Sales və Analytics.
 
+## Reklam (Google AdSense)
+- Hesab: `pub-9343431843248841` (adsense.google.com). Sayt: blacknightgames.com, 21.12.2026-da yoxlamaya göndərilib.
+- Saytda: AdSense kodu (index.html və game.html `<head>`), `ads.txt` (saytın kökündə), `privacy.html` (məxfilik siyasəti, 3 dil).
+- Google saytı bir neçə gündən 2–4 həftəyə qədər yoxlayır. Təsdiqdən sonra reklam yerləri seçilir (yükləmə düyməsinin yanına qoyulmur).
+- Rədd edilsə ("az məzmun"), sayta yazılar (oyun xəbərləri, bələdçilər) əlavə edib yenidən göndərmək olar.
+- Ödəniş: bank köçürməsi (Wire), dollar ilə; balans $100-a çatanda. Əvvəlcə Google poçtla PIN kod göndərir (2–3 həftə).
+- AdSense-də **Платежи → Расскажите о себе** bölməsini (ad, ünvan, telefon) sahib özü doldurmalıdır.
+- Avropa (AB/UK/CH) ziyarətçiləri üçün reklam və statistika razılıq verilənə qədər bağlıdır; tam reklam üçün AdSense-də
+  "Конфиденциальность и сообщения → Европейские правила" mesajı yaradılmalıdır.
+
 ## Digər ayarlar (`assets/js/config.js`)
 - `studioName`, `studioSub`: studiyanın adı (giriş animasiyasında və menyuda).
 - `email`, `socials`: doldurulanda "Əlaqə" bölməsi və linklər avtomatik görünür.
