@@ -165,3 +165,44 @@ Object.assign(window.I18N.ru, {
   foot_nav: "Ссылки", foot_follow: "Подписывайтесь", to_top: "Наверх",
   copy_link: "Копировать ссылку", copied: "Скопировано!", install: "Как запустить", more_games: "Другие игры"
 });
+
+/* ---- Pullu oyunlar (Gumroad ilə satış) ---- */
+Object.assign(window.I18N.az, {
+  how_buy: "Necə almaq",
+  secure_note_gumroad: "Ödəniş Gumroad-un qorunan səhifəsində aparılır: bank kartı, PayPal, Apple Pay və ya Google Pay. Kart məlumatı bu sayta düşmür. Ödənişdən dərhal sonra yükləmə düyməsi açılır, link e-poçtunuza da göndərilir.",
+  steps_paid: [
+    ["“Al” düyməsini bas", "Ödəniş pəncərəsi açılır, qiymət orada yazılır."],
+    ["Ödənişi et", "E-poçtunu düzgün yaz və kartla və ya PayPal ilə ödə."],
+    ["Yüklə və oyna", "Ödənişdən sonra yükləmə düyməsi açılır, link e-poçtuna da gəlir. ZIP-i aç və .exe-ni işə sal."]
+  ],
+  faq_paid: [
+    ["Pullu oyunu necə alım?", "Oyunun “Al” düyməsini basın. Ödəniş Gumroad-un qorunan səhifəsində aparılır (bank kartı, PayPal, Apple Pay, Google Pay). Ödənişdən dərhal sonra yükləmə düyməsi açılır və link e-poçtunuza da göndərilir."],
+    ["Yükləmə linkini itirdim", "Ödənişdən sonra Gumroad-dan gələn məktubu açın: link oradadır. Tapmasanız “Spam” qovluğuna baxın və ya ödədiyiniz e-poçtla Əlaqə bölməsindən bizə yazın."]
+  ]
+});
+Object.assign(window.I18N.en, {
+  how_buy: "How to buy",
+  secure_note_gumroad: "Payment is handled on Gumroad's secure checkout: card, PayPal, Apple Pay or Google Pay. Your card details never reach this site. The download button appears right after paying, and the link is emailed to you too.",
+  steps_paid: [
+    ["Press “Buy”", "The checkout window opens and shows the price."],
+    ["Pay", "Enter your email correctly and pay by card or PayPal."],
+    ["Download and play", "The download button appears after paying and the link is emailed to you. Unzip and run the .exe."]
+  ],
+  faq_paid: [
+    ["How do I buy a paid game?", "Press the game's “Buy” button. Payment is handled on Gumroad's secure checkout (card, PayPal, Apple Pay, Google Pay). The download button appears right after paying, and the link is emailed to you too."],
+    ["I lost my download link", "Open the email Gumroad sent after your purchase: the link is there. If you can't find it, check Spam or write to us from the Contact section with the email you paid with."]
+  ]
+});
+Object.assign(window.I18N.ru, {
+  how_buy: "Как купить",
+  secure_note_gumroad: "Оплата проходит на защищённой странице Gumroad: карта, PayPal, Apple Pay или Google Pay. Данные карты не попадают на этот сайт. Кнопка скачивания появляется сразу после оплаты, ссылка также приходит на почту.",
+  steps_paid: [
+    ["Нажмите «Купить»", "Откроется окно оплаты с ценой."],
+    ["Оплатите", "Укажите правильный e-mail и оплатите картой или PayPal."],
+    ["Скачайте и играйте", "После оплаты появится кнопка скачивания, ссылка придёт и на почту. Распакуйте ZIP и запустите .exe."]
+  ],
+  faq_paid: [
+    ["Как купить платную игру?", "Нажмите кнопку «Купить» у игры. Оплата проходит на защищённой странице Gumroad (карта, PayPal, Apple Pay, Google Pay). Кнопка скачивания появляется сразу после оплаты, ссылка также приходит на почту."],
+    ["Я потерял ссылку на скачивание", "Откройте письмо от Gumroad после покупки: ссылка там. Если не нашли — проверьте «Спам» или напишите нам из раздела «Контакты» с e-mail, которым платили."]
+  ]
+});

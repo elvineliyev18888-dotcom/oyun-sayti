@@ -6,6 +6,10 @@
    QİYMƏT:
      price: 0          → oyun PULSUZDUR, "downloadUrl" linki ilə yüklənir
      price: 3          → oyun PULLUDUR, "buyUrl" (ödəniş səhifəsi) ilə alınır
+                         buyUrl: Gumroad məhsulunun linki, məs.
+                         "https://blacknightgames.gumroad.com/l/last-shift-2"
+                         Pullu oyunda downloadUrl BOŞ qalır: faylı yalnız
+                         Gumroad verir, ödənişdən sonra (TELIMAT.md)
    STATUS:
      "released"        → satışda / yükləmədə
      "coming-soon"     → tezliklə (düymə bağlı olur)

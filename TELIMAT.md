@@ -52,12 +52,43 @@ və ya `buyUrl`-a yazın:
 - **GitHub Releases**: hər fayl 2 GB-a qədər, pulsuz yükləmə üçün.
 - **Google Drive / Dropbox**: pulsuz yükləmə üçün ən sadə yol.
 
-## Ödəniş
-Sayt özü kart məlumatı qəbul etmir (bu həm təhlükəlidir, həm də bank icazəsi tələb edir).
-Pullu oyun üçün ödəniş platformasında məhsul yaradılır və onun linki `buyUrl`-a yazılır:
-alıcı orada ödəyir və yükləmə linkini avtomatik alır.
-Variantlar: itch.io, Gumroad, Lemon Squeezy, Paddle və ya Azərbaycan bankının internet-ödəniş xidməti.
-Seçməzdən əvvəl platformanın Azərbaycana pul köçürə bildiyini yoxlayın.
+## Pullu oyun satmaq (Gumroad)
+Sayt özü kart məlumatı qəbul etmir. Ödənişi **Gumroad** aparır: alıcı "Al" düyməsini basır, Gumroad-un
+pəncərəsi saytın üstündə açılır, alıcı kartla / PayPal / Apple Pay / Google Pay ilə ödəyir və
+**yalnız ödənişdən sonra** yükləmə düyməsini və e-poçtla linki alır. Oyun faylı Gumroad-da saxlanılır.
+
+Niyə Gumroad (yoxlanıb, dekabr 2026):
+- Azərbaycandakı bank hesabına birbaşa **manatla (AZN)** ödəyir (gumroad.com/help/article/13-getting-paid).
+- Satıcı adından bütün dünyada satış vergisini (VAT) özü hesablayır və ödəyir.
+- Haqqı: birbaşa satışda 10% + $0.50, üstəlik kart xərci 2.9% + $0.30. Aylıq haqq yoxdur.
+- Pul çıxarmaq üçün balansda ən azı $100 olmalıdır; satışdan 7 gün sonra çıxarıla bilir.
+- Pullu məhsulda bir fayl 20 GB-a qədər ola bilər.
+
+Bir dəfəlik quraşdırma (bunu yalnız siz edə bilərsiniz):
+1. gumroad.com → "Start selling": hesab açın (studiya e-poçtu ilə).
+2. Settings → Payments: ölkə **Azerbaijan**, ad-soyad, ünvan, bank hesabı (IBAN, AZN).
+   Gumroad sonradan şəxsiyyət vəsiqəsi və ünvan sənədi istəyə bilər.
+3. "New product" → "Digital product": ad, qiymət, örtük şəkli (`games/<oyun-id>/cover.jpg`),
+   təsvir. "Content" bölməsinə oyunun ZIP faylını yükləyin.
+4. Məhsulu dərc edin (Publish) və linkini kopyalayın, məs. `https://blacknightgames.gumroad.com/l/last-shift-2`.
+
+Sayta qoşmaq (`assets/js/games.js`):
+```
+price: 5,
+currency: "USD",
+buyUrl: "https://blacknightgames.gumroad.com/l/last-shift-2",
+downloadUrl: "",          // PULLU OYUNDA BOŞ QALIR
+```
+Sayt Gumroad linkini özü tanıyır: düymə "Al — $5" olur, ödəniş pəncərəsi saytın üstündə açılır,
+oyun səhifəsində "Necə almaq" addımları və "Suallar" bölməsində alış sualları avtomatik görünür.
+Pəncərə əvəzinə Gumroad səhifəsini yeni tabda açmaq üçün `config.js`-də `checkout: "new-tab"` yazın.
+
+**Vacib:** pullu oyunun ZIP faylını GitHub Releases-ə və ya başqa açıq linkə qoymayın:
+o zaman hər kəs onu pulsuz yükləyə bilər. Fayl yalnız Gumroad-da olmalıdır.
+
+Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Azərbaycanın yerli
+ödəniş xidmətləri (Payriff, Epoint, bankların e-commerce xidməti) VÖEN, bankla müqavilə və
+ödənişi yoxlayan server tələb edir: statik sayt üçün sonraya saxlayın.
 
 ## Saytı internetə çıxarmaq (pulsuz)
 Bu qovluq sadə statik saytdır, server lazım deyil:

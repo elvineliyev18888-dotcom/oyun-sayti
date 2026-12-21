@@ -613,3 +613,6 @@ kbd { display: inline-grid; place-items: center; min-width: 28px; height: 28px; 
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   body::after { display: none; }
 }
+
+/* Gumroad skripti düyməyə öz loqosunu əlavə edir: bizim dizaynda gizlədirik */
+.btn .logo-full { display: none !important; }

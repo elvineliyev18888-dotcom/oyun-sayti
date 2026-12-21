@@ -31,6 +31,10 @@
   /* ---------- qiymət və düymə ---------- */
   const isFree = g => !g.price || Number(g.price) === 0;
   const isSoon = g => g.status === "coming-soon";
+  // Gumroad məhsul linki (məs. https://blacknight.gumroad.com/l/last-shift-2)
+  const isGumroad = url => /^https:\/\/([a-z0-9-]+\.)*(gumroad\.com|gum\.co)\//i.test(url || "");
+  const onSale = g => !isSoon(g) && !isFree(g) && !!g.buyUrl;
+  const arr = v => (Array.isArray(v) ? v : []);
   const priceText = g => {
     if (isFree(g)) return ui("free");
     try {
@@ -55,9 +59,26 @@
     if (!a.href) return `<span class="btn btn-primary is-disabled ${extra}" aria-disabled="true">${icon}<span>${esc(a.label)}</span></span>`;
     // Fayl öz saytımızdadırsa (məs. "downloads/oyun.zip"), düymə onu yeni tab açmadan dərhal yükləyir
     const local = a.kind === "free" && !/^https?:\/\//i.test(a.href);
-    const attrs = local ? `download` : `target="_blank" rel="noopener"`;
+    let attrs = local ? `download` : `target="_blank" rel="noopener"`;
+    // Pullu oyun: Gumroad ödəniş pəncərəsi saytın üstündə açılır (config.js → checkout)
+    if (a.kind === "buy" && isGumroad(a.href)) {
+      attrs += ` data-buy="gumroad"`;
+      if (SITE.checkout === "new-tab") attrs += ` data-gumroad-ignore="true"`;
+    }
     return `<a class="btn btn-primary ${extra}" href="${esc(a.href)}" ${attrs}>${icon}<span>${esc(a.label)}</span></a>`;
   }
+  // Gumroad-un rəsmi skripti yalnız satışda Gumroad oyunu olanda yüklənir.
+  // O, "Al" düyməsinə basanda məhsul və ödəniş pəncərəsini saytın üstündə açır.
+  // Kart məlumatı Gumroad-da qalır, oyun faylı yalnız ödənişdən sonra verilir.
+  function loadCheckout() {
+    if (SITE.checkout === "new-tab" || document.querySelector("script[src*='/js/gumroad.js']")) return;
+    if (!GAMES.some(g => onSale(g) && isGumroad(g.buyUrl))) return;
+    const s = document.createElement("script");
+    s.src = "https://gumroad.com/js/gumroad.js";
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  const buyNote = g => (isFree(g) ? ui("free_note") : isGumroad(g.buyUrl) ? ui("secure_note_gumroad") : ui("secure_note"));
   function badge(g) {
     if (isSoon(g)) return `<span class="badge badge-soon">${esc(ui("soon"))}</span>`;
     if (isFree(g)) return `<span class="badge badge-free">${esc(ui("free"))}</span>`;
@@ -471,7 +492,10 @@
     // suallar
     const faq = $("#faq-list");
     if (faq) {
-      faq.innerHTML = (ui("faq") || []).map(([q, a], i) => `
+      // satışda pullu oyun varsa, alış haqqında suallar da göstərilir
+      const base = arr(ui("faq"));
+      const items = GAMES.some(onSale) ? [...base.slice(0, 1), ...arr(ui("faq_paid")), ...base.slice(1)] : base;
+      faq.innerHTML = items.map(([q, a], i) => `
         <details class="qa rv" style="--d:${i * 60}ms"${i === 0 ? " open" : ""}>
           <summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary>
           <div class="qa-a"><p>${esc(a)}</p></div>
@@ -530,7 +554,7 @@
     const shots = m.screenshots || [];
     const req = g.requirements || {};
     const reqKeys = ["os", "cpu", "ram", "gpu", "storage"];
-    const steps = ui("steps") || [];
+    const steps = arr(onSale(g) ? ui("steps_paid") : ui("steps"));
     const others = GAMES.filter(x => x !== g);
     const info = [
       ["platform", platformIcons(g) + " " + esc((g.platforms || []).map(p => p[0].toUpperCase() + p.slice(1)).join(", ")), true],
@@ -563,9 +587,9 @@
           <div class="buy-price">${badge(g)}</div>
           ${actionButton(g, "btn-block btn-lg")}
           ${hasTrailer(g) ? `<button type="button" class="btn btn-ghost btn-block" data-trailer="${esc(g.id)}">${ICON.play}<span>${esc(ui("watch_trailer"))}</span></button>` : ""}
-          <p class="buy-note">${esc(isFree(g) ? ui("free_note") : ui("secure_note"))}</p>
+          <p class="buy-note">${esc(buyNote(g))}</p>
           <dl class="info">${info.map(([k, v, raw]) => `<div><dt>${esc(ui(k))}</dt><dd>${raw ? v : esc(v)}</dd></div>`).join("")}</dl>
-          ${steps.length ? `<div class="mini-steps"><h4>${esc(ui("install"))}</h4><ol>${steps.map(([t]) => `<li>${esc(t)}</li>`).join("")}</ol></div>` : ""}
+          ${steps.length ? `<div class="mini-steps"><h4>${esc(ui(onSale(g) ? "how_buy" : "install"))}</h4><ol>${steps.map(([t]) => `<li>${esc(t)}</li>`).join("")}</ol></div>` : ""}
           <button type="button" class="btn btn-link copy-link">${ICON.link}<span>${esc(ui("copy_link"))}</span></button>
         </aside>
 
@@ -646,6 +670,7 @@
     renderChrome();
     if (page === "home") renderHome();
     if (page === "game") renderGame();
+    loadCheckout();
   }
 
   render();

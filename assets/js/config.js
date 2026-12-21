@@ -42,5 +42,10 @@ window.SITE = {
   //  "always"  – sayta hər girişdə göstərilir
   //  "session" – brauzer tabında bir dəfə göstərilir (geri qayıdanda təkrarlanmır)
   //  "off"     – göstərilmir
-  intro: "session"
+  intro: "session",
+
+  // Pullu oyunun "Al" düyməsi (games.js-də buyUrl Gumroad linkidirsə):
+  //  "overlay" – Gumroad ödəniş pəncərəsi saytın üstündə açılır (tövsiyə olunur)
+  //  "new-tab" – Gumroad səhifəsi yeni tabda açılır
+  checkout: "overlay"
 };
