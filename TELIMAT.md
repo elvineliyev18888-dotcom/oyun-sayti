@@ -101,6 +101,23 @@ Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Az�
   pulsuz oyunlar GitHub Releases-dən, pullu oyunlar Gumroad-dan yüklənir.
 - HTTPS sertifikatını Porkbun özü verir və yeniləyir.
 
+## Statistika: neçə nəfər baxıb, neçə nəfər yükləyib
+**Google Analytics** (pulsuz): analytics.google.com → yuxarıdan **BLACKNIGHT GAMES (blacknightgames.com)** mülkünü seçin.
+- **Hesabatlar → Real vaxt**: indi saytda neçə nəfər var, hansı ölkədən.
+- **Hesabatlar → İştirak → Hadisələr** (Engagement → Events):
+  - `page_view` — baxışlar; "İstifadəçilər" sütunu — neçə nəfər baxıb;
+  - `file_download` — oyun ZIP-ini yükləmək üçün klik; "İstifadəçilər" sütunu — **neçə nəfər** yükləyib.
+- Rəqəmlər hesabatlarda 24–48 saata qədər gecikə bilər; "Real vaxt" dərhal göstərir.
+- Teq: `GTM-NZKBKBLP`, ölçmə kodu `G-VTF6D9V9J9` (index.html və game.html-in `<head>` hissəsində).
+- Reklam cookie-ləri bağlıdır; AB, Böyük Britaniya və İsveçrədə statistika cookie-siz sayılır.
+  Saytın aşağısında 3 dildə qısa qeyd var.
+
+**GitHub** yalnız ümumi yükləmə sayını verir (eyni adam 2 dəfə yükləsə, 2 sayılır):
+```
+gh api repos/elvineliyev18888-dotcom/oyun-sayti/releases --jq ".[].assets[] | {name, download_count}"
+```
+**Gumroad** (pullu oyunlar): gumroad.com → Sales və Analytics.
+
 ## Digər ayarlar (`assets/js/config.js`)
 - `studioName`, `studioSub`: studiyanın adı (giriş animasiyasında və menyuda).
 - `email`, `socials`: doldurulanda "Əlaqə" bölməsi və linklər avtomatik görünür.
