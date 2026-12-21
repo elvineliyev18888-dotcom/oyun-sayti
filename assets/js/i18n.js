@@ -206,3 +206,8 @@ Object.assign(window.I18N.ru, {
     ["Я потерял ссылку на скачивание", "Откройте письмо от Gumroad после покупки: ссылка там. Если не нашли — проверьте «Спам» или напишите нам из раздела «Контакты» с e-mail, которым платили."]
   ]
 });
+
+/* ---- Statistika qeydi (saytın aşağısında) ---- */
+window.I18N.az.stats_note = "Sayt ziyarət statistikası üçün Google Analytics istifadə edir. Reklam izləməsi yoxdur.";
+window.I18N.en.stats_note = "This site uses Google Analytics for visit statistics. No ad tracking.";
+window.I18N.ru.stats_note = "Сайт использует Google Analytics для статистики посещений. Без рекламного отслеживания.";

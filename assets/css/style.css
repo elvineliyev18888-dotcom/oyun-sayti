@@ -616,3 +616,4 @@ kbd { display: inline-grid; place-items: center; min-width: 28px; height: 28px; 
 
 /* Gumroad skripti düyməyə öz loqosunu əlavə edir: bizim dizaynda gizlədirik */
 .btn .logo-full { display: none !important; }
+.foot-note { flex-basis: 100%; font-size: 12px; color: var(--dim); opacity: .8; }
