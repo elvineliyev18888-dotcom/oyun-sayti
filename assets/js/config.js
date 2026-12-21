@@ -25,7 +25,7 @@ window.SITE = {
   },
 
   // Əlaqə e-poçtu (boş qalarsa göstərilmir)
-  email: "",
+  email: "info@blacknightgames.com",
 
   // Sosial şəbəkələr: linki boş olanlar saytda görünmür
   socials: [
