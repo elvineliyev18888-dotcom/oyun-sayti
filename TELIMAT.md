@@ -3,8 +3,10 @@
 ## Qovluq quruluşu
 ```
 oyun-sayti/
-  index.html            ana səhifə (giriş animasiyası, önə çıxan oyun, bütün oyunlar)
-  game.html             hər oyunun öz səhifəsi (game.html?id=oyun-id)
+  index.html            ana səhifə, ingiliscə (giriş animasiyası, önə çıxan oyun, bütün oyunlar)
+  game.html             hər oyunun öz səhifəsi, ingiliscə (game.html?id=oyun-id)
+  az/  ru/              eyni səhifələr Azərbaycan və rus dillərində (dil_sehifeleri.py yaradır, əl ilə dəyişməyin)
+  dil_sehifeleri.py     index.html, game.html və ya i18n.js dəyişəndə az/ və ru/ səhifələrini yeniləyir
   assets/js/config.js   studiya adı, e-poçt, sosial şəbəkələr, giriş animasiyası
   assets/js/games.js    OYUNLARIN SİYAHISI (qiymət, linklər, mətnlər, videolar)
   assets/js/i18n.js     interfeys mətnləri (AZ / EN / RU)
@@ -31,6 +33,13 @@ sonra brauzerdə `http://localhost:8123` açın.
    və mətnləri (ad, təsvir, xüsusiyyətlər) dəyişin. Saytda oyun avtomatik görünür.
 
 Şəkilləri əl ilə də dəyişə bilərsiniz: sadəcə `games/<oyun-id>/` içindəki faylları eyni adla əvəz edin.
+
+## Dillər
+- **blacknightgames.com** ingiliscə, **blacknightgames.com/az/** Azərbaycan dilində, **blacknightgames.com/ru/** ruscadır.
+- Azərbaycandan (Bakı vaxtı) və ya azərbaycanca brauzerlə girən avtomatik `/az/`, rus brauzeri ilə girən `/ru/` görür.
+  Menyudakı AZ / EN / RU seçimi yadda qalır və həmişə üstündür.
+- Azərbaycanlı izləyiciyə link paylaşanda `blacknightgames.com/az/` yazmaq olar.
+- Yeni oyunun mətnlərini `games.js`-də üç dildə yazın. Tərcümə yoxdursa, ingiliscə mətn göstərilir.
 
 ## Pulsuz və ya pullu
 `games.js` faylında hər oyun üçün:
@@ -103,13 +112,13 @@ Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Az�
 
 ## Statistika: neçə nəfər baxıb, neçə nəfər yükləyib
 **Google Analytics** (pulsuz): analytics.google.com → yuxarıdan **BLACKNIGHT GAMES (blacknightgames.com)** mülkünü seçin.
-- **Hesabatlar → Real vaxt**: indi saytda neçə nəfər var, hansı ölkədən.
-- **Hesabatlar → İştirak → Hadisələr** (Engagement → Events):
+- **Отчеты → Отчет в реальном времени**: indi saytda neçə nəfər var, hansı ölkədən.
+- **Отчеты → Отчеты об играх → Взаимодействие → События** (Events):
   - `page_view` — baxışlar; "İstifadəçilər" sütunu — neçə nəfər baxıb;
   - `file_download` — oyun ZIP-ini yükləmək üçün klik; "İstifadəçilər" sütunu — **neçə nəfər** yükləyib.
 - Rəqəmlər hesabatlarda 24–48 saata qədər gecikə bilər; "Real vaxt" dərhal göstərir.
-- Teq: `GTM-NZKBKBLP`, ölçmə kodu `G-VTF6D9V9J9` (index.html və game.html-in `<head>` hissəsində).
-- Reklam cookie-ləri bağlıdır; AB, Böyük Britaniya və İsveçrədə statistika cookie-siz sayılır.
+- Teq: `GTM-NZKBKBLP`, ölçmə kodu `G-VTF6D9V9J9` (bütün dil səhifələrinin `<head>` hissəsində).
+- AB, Böyük Britaniya və İsveçrədə statistika cookie-siz sayılır.
   Saytın aşağısında 3 dildə qısa qeyd var.
 
 **GitHub** yalnız ümumi yükləmə sayını verir (eyni adam 2 dəfə yükləsə, 2 sayılır):
@@ -120,7 +129,11 @@ gh api repos/elvineliyev18888-dotcom/oyun-sayti/releases --jq ".[].assets[] | {n
 
 ## Reklam (Google AdSense)
 - Hesab: `pub-9343431843248841` (adsense.google.com). Sayt: blacknightgames.com, 21.12.2026-da yoxlamaya göndərilib.
-- Saytda: AdSense kodu (index.html və game.html `<head>`), `ads.txt` (saytın kökündə), `privacy.html` (məxfilik siyasəti, 3 dil).
+- Saytda: AdSense kodu (yalnız ingilis və rus səhifələrinin `<head>` hissəsi), `ads.txt` (saytın kökündə), `privacy.html` (məxfilik siyasəti, 3 dil).
+- **22.12.2026: Google rədd etdi, səbəb "Неподдерживаемый язык" (dəstəklənməyən dil).** AdSense Azərbaycan dilini
+  dəstəkləmir (support.google.com/adsense/answer/9727) və belə səhifələrdə reklam kodunu qadağan edir. Ona görə
+  əsas səhifə ingiliscə oldu, `az/` səhifələrində isə reklam kodu yoxdur. **`az/`-a heç vaxt AdSense kodu qoymayın.**
+- Yenidən yoxlatmaq: AdSense → Сайты → blacknightgames.com → təsdiq qutusu → "Запросить проверку".
 - Google saytı bir neçə gündən 2–4 həftəyə qədər yoxlayır. Təsdiqdən sonra reklam yerləri seçilir (yükləmə düyməsinin yanına qoyulmur).
 - Rədd edilsə ("az məzmun"), sayta yazılar (oyun xəbərləri, bələdçilər) əlavə edib yenidən göndərmək olar.
 - Ödəniş: bank köçürməsi (Wire), dollar ilə; balans $100-a çatanda. Əvvəlcə Google poçtla PIN kod göndərir (2–3 həftə).

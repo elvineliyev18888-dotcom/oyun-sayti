@@ -156,9 +156,9 @@ svg { width: 1.1em; height: 1.1em; flex: none; }
 .nav-links a:hover::after { transform: scaleX(1); }
 .nav-right { display: flex; align-items: center; gap: 14px; }
 .lang-switch { display: flex; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(0, 0, 0, .3); }
-.lang-switch button { font: 600 11px/1 var(--font-mono); letter-spacing: .08em; padding: 7px 10px; border-radius: 999px; color: var(--muted); transition: .25s; }
-.lang-switch button:hover { color: var(--text); }
-.lang-switch button.is-active { background: var(--accent); color: #111; }
+.lang-switch a { font: 600 11px/1 var(--font-mono); letter-spacing: .08em; padding: 7px 10px; border-radius: 999px; color: var(--muted); transition: .25s; }
+.lang-switch a:hover { color: var(--text); }
+.lang-switch a.is-active { background: var(--accent); color: #111; }
 .nav-burger { display: none; width: 40px; height: 40px; border: 1px solid var(--line-2); border-radius: 10px; position: relative; }
 .nav-burger span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--text); transition: .3s var(--ease); }
 .nav-burger span:first-child { top: 15px; } .nav-burger span:last-child { top: 22px; }

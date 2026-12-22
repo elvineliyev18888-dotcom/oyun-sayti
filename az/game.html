@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="az" data-root="../">
+<head>
+  <!-- Avtomatik yaradılıb (dil_sehifeleri.py): dəyişikliyi əsas game.html faylında edin -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics (statistika, teq GTM-NZKBKBLP) və AdSense (reklam) üçün razılıq ayarları:
+       Avropada (AB, Böyük Britaniya, İsveçrə) hamısı razılıq verilənə qədər bağlıdır; digər ölkələrdə açıqdır. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    try {
+      var ref0 = sessionStorage.getItem('ref0');
+      if (ref0) { sessionStorage.removeItem('ref0'); gtag('set', { page_referrer: ref0 }); }
+    } catch (e) {}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP"></script>
+  <title>Oyun — BLACKNIGHT</title>
+  <script>
+    // Statistika (Google Analytics) səhifə adını erkən oxuyur: oyunun adını dərhal yazırıq
+    (function () {
+      var id = new URLSearchParams(location.search).get("id") || "";
+      var names = { "last-shift": { az: "SON NÖVBƏ", en: "LAST SHIFT", ru: "ПОСЛЕДНЯЯ СМЕНА" } };
+      if (id) document.title = ((names[id] || {})[document.documentElement.lang] || id) + " — BLACKNIGHT";
+    })();
+  </script>
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="game">
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Ana səhifə">
+        <img src="../assets/img/favicon.svg" alt="" class="brand-mark">
+        <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#games" data-i18n="nav_games">Oyunlar</a>
+        <a href="index.html#how" data-i18n="nav_how">Necə yükləmək</a>
+        <a href="index.html#about" data-i18n="nav_about">Studiya</a>
+        <a href="index.html#faq" data-i18n="nav_faq">Suallar</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Əlaqə</a>
+      </nav>
+      <div class="nav-right">
+        <div id="lang-switch" class="lang-switch"></div>
+        <button class="nav-burger" type="button" aria-label="Menyu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="game"></main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="../assets/img/favicon.svg" alt="" class="brand-mark">
+          <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+        </a>
+        <p class="tagline-dyn"></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_nav">Keçidlər</h4>
+        <ul class="foot-links">
+          <li><a href="index.html#games" data-i18n="nav_games">Oyunlar</a></li>
+          <li><a href="index.html#how" data-i18n="nav_how">Necə yükləmək</a></li>
+          <li><a href="index.html#about" data-i18n="nav_about">Studiya</a></li>
+          <li><a href="index.html#faq" data-i18n="nav_faq">Suallar</a></li>
+        </ul>
+      </div>
+      <div id="foot-follow"></div>
+    </div>
+    <div class="container foot-bottom" id="footer-dyn"></div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Yuxarı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <div id="video-modal" class="modal" hidden>
+    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
+    <div class="vm-box"></div>
+  </div>
+
+  <div id="lightbox" class="modal lightbox" hidden>
+    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Əvvəlki">‹</button>
+    <img class="lb-img" alt="">
+    <button class="lb-nav lb-next" type="button" aria-label="Növbəti">›</button>
+    <div class="lb-count"></div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/games.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

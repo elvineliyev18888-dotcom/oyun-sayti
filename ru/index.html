@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru" data-root="../">
+<head>
+  <!-- Avtomatik yaradılıb (dil_sehifeleri.py): dəyişikliyi əsas index.html faylında edin -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics (statistika, teq GTM-NZKBKBLP) və AdSense (reklam) üçün razılıq ayarları:
+       Avropada (AB, Böyük Britaniya, İsveçrə) hamısı razılıq verilənə qədər bağlıdır; digər ölkələrdə açıqdır. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    try {
+      var ref0 = sessionStorage.getItem('ref0');
+      if (ref0) { sessionStorage.removeItem('ref0'); gtag('set', { page_referrer: ref0 }); }
+    } catch (e) {}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP"></script>
+  <!-- REKLAM: Google AdSense, hesab pub-9343431843248841. Yalnız dəstəklənən dillərdə (ingilis, rus);
+       Google Azərbaycan dilini dəstəkləmir, ona görə az/ səhifələrində bu kod YOXDUR. -->
+  <meta name="google-adsense-account" content="ca-pub-9343431843248841">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9343431843248841" crossorigin="anonymous"></script>
+  <!-- /REKLAM -->
+  <title>BLACKNIGHT GAMES — независимая игровая студия</title>
+  <meta name="description" content="BLACKNIGHT GAMES — независимая игровая студия из Азербайджана. Скачивайте наши игры бесплатно.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BLACKNIGHT GAMES">
+  <meta property="og:description" content="Независимая игровая студия из Азербайджана. Скачивайте игры бесплатно.">
+  <meta property="og:url" content="https://blacknightgames.com/ru/">
+  <meta property="og:image" content="https://blacknightgames.com/assets/img/og.jpg">
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- ================= GİRİŞ ANİMASİYASI ================= -->
+  <div id="splash" aria-hidden="true">
+    <div class="sp-panel sp-top"></div>
+    <div class="sp-panel sp-bot"></div>
+    <div class="sp-grid"></div>
+    <div class="sp-scan"></div>
+    <div class="sp-center">
+      <svg class="sp-mark" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="spg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb347"/>
+            <stop offset="1" stop-color="#ff5a1f"/>
+          </linearGradient>
+        </defs>
+        <path class="hex hex-a" d="M60 6 106 32v56L60 114 14 88V32z"/>
+        <path class="hex hex-b" d="M60 22 92 40v40L60 98 28 80V40z"/>
+        <path class="moon" d="M68 38a24 24 0 1 0 0 44 18 18 0 1 1 0-44z"/>
+        <circle class="star s1" cx="80" cy="46" r="1.6"/>
+        <circle class="star s2" cx="86" cy="60" r="1.1"/>
+        <circle class="star s3" cx="78" cy="72" r="1.3"/>
+      </svg>
+      <div class="sp-name"></div>
+      <div class="sp-sub"></div>
+      <div class="sp-load">
+        <span class="sp-load-txt" data-i18n="intro_loading">ЗАГРУЗКА</span>
+        <span class="sp-bar"><i></i></span>
+        <span class="sp-pct">000%</span>
+      </div>
+    </div>
+    <div class="sp-corner tl"></div><div class="sp-corner tr"></div><div class="sp-corner bl"></div><div class="sp-corner br"></div>
+    <div class="sp-skip" data-i18n="intro_skip">Нажмите, чтобы пропустить</div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+  <!-- ================= MENYU ================= -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Главная">
+        <img src="../assets/img/favicon.svg" alt="" class="brand-mark">
+        <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#games" data-i18n="nav_games">Игры</a>
+        <a href="#how" data-i18n="nav_how">Как скачать</a>
+        <a href="#about" data-i18n="nav_about">Студия</a>
+        <a href="#faq" data-i18n="nav_faq">Вопросы</a>
+        <a href="#contact" data-i18n="nav_contact">Контакты</a>
+      </nav>
+      <div class="nav-right">
+        <div id="lang-switch" class="lang-switch"></div>
+        <button class="nav-burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= STUDİYA (HERO) ================= -->
+    <section id="hero" class="hero hero-studio">
+      <canvas id="night" aria-hidden="true"></canvas>
+      <div class="moon-glow" aria-hidden="true"></div>
+      <div class="hero-fog" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-eyebrow h-anim"><span class="dot"></span><span data-i18n="hero_eyebrow">Независимая игровая студия</span></div>
+        <h1 class="studio-title h-anim" aria-label="BLACKNIGHT"><span class="st-1"></span><span class="st-2"></span></h1>
+        <div class="studio-sub h-anim"><span class="brand-sub"></span></div>
+        <p class="hero-tagline tagline-dyn h-anim"></p>
+        <div class="hero-actions h-anim">
+          <a class="btn btn-primary btn-lg" href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="cta_games">Смотреть игры</span></a>
+          <a class="btn btn-ghost btn-lg" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cta_how">Как скачать?</span></a>
+        </div>
+        <div id="hero-stats" class="hero-stats h-anim"></div>
+      </div>
+      <a href="#games" class="scroll-cue" aria-label="Игры"><span></span></a>
+    </section>
+
+    <!-- Axan yazı lenti -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- ================= OYUNLAR ================= -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-kicker">// 01</div>
+            <h2 data-i18n="games_title">Игры</h2>
+            <p data-i18n="games_sub">Все наши игры в одном месте. Бесплатные — скачивайте сразу, платные — покупайте в один клик.</p>
+          </div>
+          <div id="filters" class="filters"></div>
+        </div>
+        <div id="grid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= NECƏ YÜKLƏMƏK ================= -->
+    <section id="how" class="section section-how">
+      <div class="container">
+        <div class="sec-head rv">
+          <div>
+            <div class="sec-kicker">// 02</div>
+            <h2 data-i18n="how_title">Как скачать?</h2>
+            <p data-i18n="how_sub">Три шага. Без установки и регистрации.</p>
+          </div>
+        </div>
+        <div id="steps" class="steps"><p><b>Выберите игру</b> Выберите игру из списка или нажмите кнопку на её карточке.</p><p><b>Нажмите «Скачать»</b> ZIP-файл сразу начнёт загружаться на компьютер.</p><p><b>Распакуйте и играйте</b> Распакуйте архив и запустите .exe внутри. Вот и всё.</p></div>
+        <p id="smartscreen" class="note rv">Если Windows покажет «Windows protected your PC», нажмите «More info» → «Run anyway». Это обычное предупреждение для новых программ.</p>
+      </div>
+    </section>
+
+    <!-- ================= STUDİYA ================= -->
+    <section id="about" class="section section-about">
+      <div class="container about">
+        <div class="rv">
+          <div class="sec-kicker">// 03</div>
+          <h2 data-i18n="about_title">О студии</h2>
+          <p class="tagline-dyn about-tag"></p>
+          <p id="about-text" class="about-text">Мы — небольшая независимая игровая студия. Каждую игру создаём с нуля, со своей историей и атмосферой. Часть игр бесплатна, другие стоят символических денег, которые идут на создание следующих.</p>
+        </div>
+        <div id="values" class="values"></div>
+      </div>
+    </section>
+
+    <!-- ================= SUALLAR ================= -->
+    <section id="faq" class="section section-faq">
+      <div class="container faq-wrap">
+        <div class="rv">
+          <div class="sec-kicker">// 04</div>
+          <h2 data-i18n="faq_title">Частые вопросы</h2>
+        </div>
+        <div id="faq-list" class="faq"><p><b>Игры действительно бесплатные?</b> Да. Игры с меткой «Бесплатно» полностью бесплатны: без регистрации, рекламы и скрытых платежей. У платных игр цена указана на карточке.</p><p><b>На каких компьютерах работают?</b> Windows 10 и 11 (64-bit). На странице каждой игры указаны системные требования. На телефонах игры не работают.</p><p><b>Windows показывает предупреждение. Что делать?</b> Для новых игр SmartScreen может показать «неизвестный издатель». Нажмите «More info» → «Run anyway».</p><p><b>Как удалить игру?</b> Игра не устанавливается: достаточно удалить распакованную папку.</p><p><b>Нашёл ошибку или есть идея</b> Напишите на адрес из раздела «Контакты». Мы читаем каждое письмо.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= ƏLAQƏ ================= -->
+    <section id="contact" class="section section-contact" hidden>
+      <div class="container contact rv">
+        <div class="sec-kicker">// 05</div>
+        <h2 data-i18n="contact_title">Контакты</h2>
+        <p data-i18n="contact_sub">Пишите нам об идеях, ошибках и сотрудничестве.</p>
+        <div id="contact-dyn"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img src="../assets/img/favicon.svg" alt="" class="brand-mark">
+          <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
+        </a>
+        <p class="tagline-dyn"></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_nav">Ссылки</h4>
+        <ul class="foot-links">
+          <li><a href="#games" data-i18n="nav_games">Игры</a></li>
+          <li><a href="#how" data-i18n="nav_how">Как скачать</a></li>
+          <li><a href="#about" data-i18n="nav_about">Студия</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">Вопросы</a></li>
+        </ul>
+      </div>
+      <div id="foot-follow"></div>
+    </div>
+    <div class="container foot-bottom" id="footer-dyn"></div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+  <!-- Treyler pəncərəsi -->
+  <div id="video-modal" class="modal" hidden>
+    <button class="modal-x" type="button" data-close aria-label="Закрыть">×</button>
+    <div class="vm-box"></div>
+  </div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/games.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

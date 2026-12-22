@@ -208,7 +208,8 @@ Object.assign(window.I18N.ru, {
 });
 
 /* ---- Statistika qeydi (saytın aşağısında) ---- */
-window.I18N.az.stats_note = "Sayt statistika (Google Analytics) və reklam (Google AdSense) üçün cookie istifadə edir.";
+// az/ səhifələrində reklam yoxdur (Google Azərbaycan dilini dəstəkləmir)
+window.I18N.az.stats_note = "Sayt statistika (Google Analytics) üçün cookie istifadə edir. Reklam yalnız ingilis və rus səhifələrində göstərilir.";
 window.I18N.az.privacy = "Məxfilik siyasəti";
 window.I18N.en.stats_note = "This site uses cookies for statistics (Google Analytics) and ads (Google AdSense).";
 window.I18N.en.privacy = "Privacy policy";

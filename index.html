@@ -1,8 +1,29 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en" data-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- DIL -->
+  <script>
+    // Əsas ünvan ingiliscədir. Ziyarətçi Azərbaycandandırsa (və ya brauzeri azərbaycancadırsa) az/,
+    // brauzeri rusdursa ru/ səhifəsinə keçir. Menyuda seçdiyi dil həmişə üstündür.
+    (function () {
+      try {
+        var want = localStorage.getItem("lang");
+        if (!/^(az|en|ru)$/.test(want || "")) {
+          var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+            .map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
+          var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          want = list[0] === "ru" ? "ru" : (list.indexOf("az") >= 0 || zone === "Asia/Baku") ? "az" : "en";
+        }
+        if (want === "en") return;
+        // Statistika üçün: ziyarətçi haradan gəlib (TikTok, Google və s.) yönləndirmədə itməsin
+        if (document.referrer) sessionStorage.setItem("ref0", document.referrer);
+        location.replace(want + "/index.html" + location.search + location.hash);
+      } catch (e) { /* ingiliscə qalır */ }
+    })();
+  </script>
+  <!-- /DIL -->
   <!-- Google Analytics (statistika, teq GTM-NZKBKBLP) və AdSense (reklam) üçün razılıq ayarları:
        Avropada (AB, Böyük Britaniya, İsveçrə) hamısı razılıq verilənə qədər bağlıdır; digər ölkələrdə açıqdır. -->
   <script>
@@ -12,15 +33,22 @@
       region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
     gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
     gtag('js', new Date());
+    try {
+      var ref0 = sessionStorage.getItem('ref0');
+      if (ref0) { sessionStorage.removeItem('ref0'); gtag('set', { page_referrer: ref0 }); }
+    } catch (e) {}
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP"></script>
-  <!-- Google AdSense (reklam): hesab pub-9343431843248841 -->
+  <!-- REKLAM: Google AdSense, hesab pub-9343431843248841. Yalnız dəstəklənən dillərdə (ingilis, rus);
+       Google Azərbaycan dilini dəstəkləmir, ona görə az/ səhifələrində bu kod YOXDUR. -->
+  <meta name="google-adsense-account" content="ca-pub-9343431843248841">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9343431843248841" crossorigin="anonymous"></script>
-  <title>BLACKNIGHT GAMES — müstəqil oyun studiyası</title>
-  <meta name="description" content="BLACKNIGHT GAMES — müstəqil oyun studiyası. Oyunlarımızı pulsuz yükləyin.">
+  <!-- /REKLAM -->
+  <title>BLACKNIGHT GAMES — independent game studio</title>
+  <meta name="description" content="BLACKNIGHT GAMES — independent game studio from Azerbaijan. Download our games for free.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BLACKNIGHT GAMES">
-  <meta property="og:description" content="Müstəqil oyun studiyası. Oyunlarımızı pulsuz yükləyin.">
+  <meta property="og:description" content="Independent game studio from Azerbaijan. Download our games for free.">
   <meta property="og:url" content="https://blacknightgames.com/">
   <meta property="og:image" content="https://blacknightgames.com/assets/img/og.jpg">
   <meta name="theme-color" content="#05060a">
@@ -56,13 +84,13 @@
       <div class="sp-name"></div>
       <div class="sp-sub"></div>
       <div class="sp-load">
-        <span class="sp-load-txt">YÜKLƏNİR</span>
+        <span class="sp-load-txt" data-i18n="intro_loading">LOADING</span>
         <span class="sp-bar"><i></i></span>
         <span class="sp-pct">000%</span>
       </div>
     </div>
     <div class="sp-corner tl"></div><div class="sp-corner tr"></div><div class="sp-corner bl"></div><div class="sp-corner br"></div>
-    <div class="sp-skip">Keçmək üçün toxunun</div>
+    <div class="sp-skip" data-i18n="intro_skip">Tap to skip</div>
   </div>
 
   <div class="scroll-progress" aria-hidden="true"><i></i></div>
@@ -70,20 +98,20 @@
   <!-- ================= MENYU ================= -->
   <header class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="index.html" aria-label="Ana səhifə">
+      <a class="brand" href="index.html" aria-label="Home">
         <img src="assets/img/favicon.svg" alt="" class="brand-mark">
         <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
       </a>
       <nav class="nav-links">
-        <a href="#games" data-i18n="nav_games">Oyunlar</a>
-        <a href="#how" data-i18n="nav_how">Necə yükləmək</a>
-        <a href="#about" data-i18n="nav_about">Studiya</a>
-        <a href="#faq" data-i18n="nav_faq">Suallar</a>
-        <a href="#contact" data-i18n="nav_contact">Əlaqə</a>
+        <a href="#games" data-i18n="nav_games">Games</a>
+        <a href="#how" data-i18n="nav_how">How to download</a>
+        <a href="#about" data-i18n="nav_about">Studio</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
         <div id="lang-switch" class="lang-switch"></div>
-        <button class="nav-burger" type="button" aria-label="Menyu" aria-expanded="false"><span></span><span></span></button>
+        <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -95,17 +123,17 @@
       <div class="moon-glow" aria-hidden="true"></div>
       <div class="hero-fog" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div class="hero-eyebrow h-anim"><span class="dot"></span><span data-i18n="hero_eyebrow">Müstəqil oyun studiyası</span></div>
+        <div class="hero-eyebrow h-anim"><span class="dot"></span><span data-i18n="hero_eyebrow">Independent game studio</span></div>
         <h1 class="studio-title h-anim" aria-label="BLACKNIGHT"><span class="st-1"></span><span class="st-2"></span></h1>
         <div class="studio-sub h-anim"><span class="brand-sub"></span></div>
         <p class="hero-tagline tagline-dyn h-anim"></p>
         <div class="hero-actions h-anim">
-          <a class="btn btn-primary btn-lg" href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="cta_games">Oyunlara bax</span></a>
-          <a class="btn btn-ghost btn-lg" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cta_how">Necə yükləmək?</span></a>
+          <a class="btn btn-primary btn-lg" href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="cta_games">Browse games</span></a>
+          <a class="btn btn-ghost btn-lg" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="cta_how">How to download</span></a>
         </div>
         <div id="hero-stats" class="hero-stats h-anim"></div>
       </div>
-      <a href="#games" class="scroll-cue" aria-label="Oyunlar"><span></span></a>
+      <a href="#games" class="scroll-cue" aria-label="Games"><span></span></a>
     </section>
 
     <!-- Axan yazı lenti -->
@@ -117,8 +145,8 @@
         <div class="sec-head rv">
           <div>
             <div class="sec-kicker">// 01</div>
-            <h2 data-i18n="games_title">Oyunlar</h2>
-            <p data-i18n="games_sub"></p>
+            <h2 data-i18n="games_title">Games</h2>
+            <p data-i18n="games_sub">All our games in one place. Download the free ones instantly, buy the paid ones in one click.</p>
           </div>
           <div id="filters" class="filters"></div>
         </div>
@@ -132,12 +160,12 @@
         <div class="sec-head rv">
           <div>
             <div class="sec-kicker">// 02</div>
-            <h2 data-i18n="how_title">Necə yükləmək?</h2>
-            <p data-i18n="how_sub"></p>
+            <h2 data-i18n="how_title">How to download</h2>
+            <p data-i18n="how_sub">Three steps. No installer, no sign-up.</p>
           </div>
         </div>
-        <div id="steps" class="steps"></div>
-        <p id="smartscreen" class="note rv"></p>
+        <div id="steps" class="steps"><p><b>Pick a game</b> Choose a game from the list or press the button on its card.</p><p><b>Press download</b> The ZIP file starts downloading to your PC right away.</p><p><b>Unzip and play</b> Unzip the archive and run the .exe inside. That's it.</p></div>
+        <p id="smartscreen" class="note rv">If Windows shows “Windows protected your PC”, click “More info” → “Run anyway”. This is a normal warning for new software.</p>
       </div>
     </section>
 
@@ -146,9 +174,9 @@
       <div class="container about">
         <div class="rv">
           <div class="sec-kicker">// 03</div>
-          <h2 data-i18n="about_title">Studiya haqqında</h2>
+          <h2 data-i18n="about_title">About the studio</h2>
           <p class="tagline-dyn about-tag"></p>
-          <p id="about-text" class="about-text"></p>
+          <p id="about-text" class="about-text">We are a small independent game studio. Every game is built from scratch with its own story and atmosphere. Some of our games are free, others cost a small price that funds the next ones.</p>
         </div>
         <div id="values" class="values"></div>
       </div>
@@ -159,9 +187,9 @@
       <div class="container faq-wrap">
         <div class="rv">
           <div class="sec-kicker">// 04</div>
-          <h2 data-i18n="faq_title">Tez-tez verilən suallar</h2>
+          <h2 data-i18n="faq_title">Frequently asked questions</h2>
         </div>
-        <div id="faq-list" class="faq"></div>
+        <div id="faq-list" class="faq"><p><b>Are the games really free?</b> Yes. Games marked “Free” are completely free: no sign-up, no ads, no hidden payments. Paid games show their price on the card.</p><p><b>Which PCs do they run on?</b> Windows 10 and 11 (64-bit). Each game page lists minimum and recommended requirements. The games don't run on phones.</p><p><b>Windows shows a warning. What do I do?</b> For new games Windows SmartScreen may show an “unknown publisher” warning. Click “More info” → “Run anyway”.</p><p><b>How do I uninstall a game?</b> Nothing is installed: just delete the folder you unzipped.</p><p><b>I found a bug or have an idea</b> Write to the address in the Contact section. We read every message.</p></div>
       </div>
     </section>
 
@@ -169,8 +197,8 @@
     <section id="contact" class="section section-contact" hidden>
       <div class="container contact rv">
         <div class="sec-kicker">// 05</div>
-        <h2 data-i18n="contact_title">Əlaqə</h2>
-        <p data-i18n="contact_sub"></p>
+        <h2 data-i18n="contact_title">Contact</h2>
+        <p data-i18n="contact_sub">Write to us about ideas, bugs and collaboration.</p>
         <div id="contact-dyn"></div>
       </div>
     </section>
@@ -186,12 +214,12 @@
         <p class="tagline-dyn"></p>
       </div>
       <div>
-        <h4 data-i18n="foot_nav">Keçidlər</h4>
+        <h4 data-i18n="foot_nav">Links</h4>
         <ul class="foot-links">
-          <li><a href="#games" data-i18n="nav_games">Oyunlar</a></li>
-          <li><a href="#how" data-i18n="nav_how">Necə yükləmək</a></li>
-          <li><a href="#about" data-i18n="nav_about">Studiya</a></li>
-          <li><a href="#faq" data-i18n="nav_faq">Suallar</a></li>
+          <li><a href="#games" data-i18n="nav_games">Games</a></li>
+          <li><a href="#how" data-i18n="nav_how">How to download</a></li>
+          <li><a href="#about" data-i18n="nav_about">Studio</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
         </ul>
       </div>
       <div id="foot-follow"></div>
@@ -199,11 +227,11 @@
     <div class="container foot-bottom" id="footer-dyn"></div>
   </footer>
 
-  <button class="to-top" type="button" aria-label="Yuxarı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="to-top" type="button" aria-label="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
   <!-- Treyler pəncərəsi -->
   <div id="video-modal" class="modal" hidden>
-    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
+    <button class="modal-x" type="button" data-close aria-label="Close">×</button>
     <div class="vm-box"></div>
   </div>
 

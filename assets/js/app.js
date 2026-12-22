@@ -14,14 +14,19 @@
   const canHover = window.matchMedia("(hover: hover)").matches;
 
   /* ---------- dil ---------- */
-  let lang = localStorage.getItem("lang") || SITE.defaultLang || "az";
-  if (!LANGS.includes(lang)) lang = LANGS[0] || "az";
+  // Hər dilin öz ünvanı var: / (ingilis), /az/ və /ru/. Dil <html lang> ilə, saytın kökü data-root ilə verilir.
+  const ROOT = document.documentElement.dataset.root || "";
+  const lang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : "en";
+  const file = page === "game" ? "game.html" : "index.html";
+  const langUrl = l => ROOT + (l === "en" ? "" : l + "/") + file + (page === "game" ? location.search : "");
+  // games.js-dəki "games/..." və "downloads/..." yolları kökə görə yazılır
+  const asset = p => (!p || /^([a-z]+:|\/)/i.test(p) ? p || "" : ROOT + p);
 
-  const ui = key => (I18N[lang] && I18N[lang][key] !== undefined ? I18N[lang][key] : (I18N.az && I18N.az[key] !== undefined ? I18N.az[key] : key));
+  const ui = key => [lang, "en", "az"].map(l => I18N[l] && I18N[l][key]).find(v => v !== undefined) ?? key;
   const tr = v => {
     if (v == null) return "";
     if (typeof v === "string" || Array.isArray(v)) return v;
-    return v[lang] ?? v.az ?? v.en ?? Object.values(v)[0] ?? "";
+    return v[lang] ?? v.en ?? v.az ?? Object.values(v)[0] ?? "";
   };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -65,7 +70,7 @@
       attrs += ` data-buy="gumroad"`;
       if (SITE.checkout === "new-tab") attrs += ` data-gumroad-ignore="true"`;
     }
-    return `<a class="btn btn-primary ${extra}" href="${esc(a.href)}" ${attrs}>${icon}<span>${esc(a.label)}</span></a>`;
+    return `<a class="btn btn-primary ${extra}" href="${esc(asset(a.href))}" ${attrs}>${icon}<span>${esc(a.label)}</span></a>`;
   }
   // Gumroad-un rəsmi skripti yalnız satışda Gumroad oyunu olanda yüklənir.
   // O, "Al" düyməsinə basanda məhsul və ödəniş pəncərəsini saytın üstündə açır.
@@ -107,7 +112,6 @@
 
   /* ---------- ümumi hissələr: menyu, dil, footer ---------- */
   function renderChrome() {
-    document.documentElement.lang = lang;
     $$("[data-i18n]").forEach(el => { const v = ui(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
     $$(".brand-name").forEach(el => { el.textContent = SITE.studioName || ""; });
     $$(".brand-sub").forEach(el => { el.textContent = SITE.studioSub || ""; });
@@ -115,13 +119,10 @@
 
     const sw = $("#lang-switch");
     if (sw) {
-      sw.innerHTML = LANGS.map(l => `<button type="button" data-lang="${l}" class="${l === lang ? "is-active" : ""}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("");
+      sw.innerHTML = LANGS.map(l => `<a href="${esc(langUrl(l))}" hreflang="${l}" data-lang="${l}" class="${l === lang ? "is-active" : ""}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("");
       sw.onclick = e => {
-        const b = e.target.closest("button[data-lang]");
-        if (!b || b.dataset.lang === lang) return;
-        lang = b.dataset.lang;
-        localStorage.setItem("lang", lang);
-        render();
+        const a = e.target.closest("a[data-lang]");
+        if (a) localStorage.setItem("lang", a.dataset.lang);
       };
     }
 
@@ -142,7 +143,7 @@
       foot.innerHTML = `
         <div class="foot-socials">${page === "game" ? socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("") : ""}</div>
         <div class="foot-copy">© ${new Date().getFullYear()} ${esc(SITE.studioName || "")} ${esc(SITE.studioSub || "")}. ${esc(ui("rights"))}</div>
-        <div class="foot-note">${esc(ui("stats_note"))} <a href="privacy.html#${lang}">${esc(ui("privacy"))}</a></div>`;
+        <div class="foot-note">${esc(ui("stats_note"))} <a href="${ROOT}privacy.html#${lang}">${esc(ui("privacy"))}</a></div>`;
     }
     const top = $(".to-top");
     if (top) top.setAttribute("aria-label", ui("to_top"));
@@ -328,7 +329,7 @@
     if (yt) {
       box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?autoplay=1&rel=0" title="${esc(tr(g.title))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     } else if (g.media && g.media.trailer) {
-      box.innerHTML = `<video src="${esc(g.media.trailer)}" poster="${esc(g.media.cover || "")}" controls autoplay playsinline></video>`;
+      box.innerHTML = `<video src="${esc(asset(g.media.trailer))}" poster="${esc(asset(g.media.cover))}" controls autoplay playsinline></video>`;
     } else return;
     m.hidden = false;
     requestAnimationFrame(() => m.classList.add("is-open"));
@@ -392,12 +393,12 @@
   /* ---------- oyun kartı ---------- */
   function cardHtml(g, i, spotlight) {
     const m = g.media || {};
-    const prev = SITE.cardPreview === false ? "" : (m.preview || "");
+    const prev = SITE.cardPreview === false ? "" : asset(m.preview);
     return `
       <article class="card rv ${spotlight ? "card-spot" : ""}" style="--d:${i * 70}ms" data-preview="${esc(prev)}">
         <a class="card-link" href="${gameUrl(g)}" aria-label="${esc(tr(g.title))}"></a>
         <div class="card-media">
-          ${m.cover ? `<img src="${esc(m.cover)}" alt="" loading="lazy">` : `<div class="card-ph">${esc(tr(g.title))}</div>`}
+          ${m.cover ? `<img src="${esc(asset(m.cover))}" alt="" loading="lazy">` : `<div class="card-ph">${esc(tr(g.title))}</div>`}
           <div class="card-media-shade"></div>
           <div class="card-badges">${spotlight ? `<span class="badge badge-spot">★ ${esc(ui("spotlight"))}</span>` : ""}${badge(g)}</div>
           ${prev && canHover ? `<span class="card-play">${ICON.play}</span>` : ""}
@@ -552,7 +553,7 @@
     document.title = `${tr(g.title)} — ${SITE.studioName || ""}`;
     const desc = tr(g.description);
     const feats = tr(g.features) || [];
-    const shots = m.screenshots || [];
+    const shots = (m.screenshots || []).map(asset);
     const req = g.requirements || {};
     const reqKeys = ["os", "cpu", "ram", "gpu", "storage"];
     const steps = arr(onSale(g) ? ui("steps_paid") : ui("steps"));
@@ -565,14 +566,14 @@
     root.innerHTML = `
       <section class="g-hero">
         <div class="hero-bg">
-          ${m.cover ? `<img src="${esc(m.cover)}" alt="" class="hero-poster">` : ""}
-          ${m.preview ? `<video class="hero-video" src="${esc(m.preview)}" autoplay muted loop playsinline></video>` : ""}
+          ${m.cover ? `<img src="${esc(asset(m.cover))}" alt="" class="hero-poster">` : ""}
+          ${m.preview ? `<video class="hero-video" src="${esc(asset(m.preview))}" autoplay muted loop playsinline></video>` : ""}
         </div>
         <div class="hero-shade"></div>
         <div class="container g-hero-inner">
           <a class="back-link" href="index.html#games">${ICON.back}<span>${esc(ui("back"))}</span></a>
           <div class="g-title-row">
-            ${m.logo ? `<img class="g-logo" src="${esc(m.logo)}" alt="">` : ""}
+            ${m.logo ? `<img class="g-logo" src="${esc(asset(m.logo))}" alt="">` : ""}
             <div>
               <h1 class="hero-title" data-text="${esc(tr(g.title))}">${esc(tr(g.title))}</h1>
               ${g.subtitle ? `<div class="hero-subtitle">${esc(tr(g.subtitle))}</div>` : ""}
@@ -603,8 +604,8 @@
           <section class="g-sec rv"><h2>${esc(ui("videos"))}</h2>
             <div class="videos ${m.short ? "has-short" : ""}">
               ${m.youtube ? `<div class="vid vid-wide"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.youtube)}?rel=0" title="${esc(ui("trailer"))}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-                : m.trailer ? `<figure class="vid vid-wide"><video src="${esc(m.trailer)}" poster="${esc(m.cover || "")}" controls preload="none" playsinline></video><figcaption>${esc(ui("trailer"))}</figcaption></figure>` : ""}
-              ${m.short ? `<figure class="vid vid-tall"><video src="${esc(m.short)}" controls preload="none" playsinline></video><figcaption>${esc(ui("short_video"))}</figcaption></figure>` : ""}
+                : m.trailer ? `<figure class="vid vid-wide"><video src="${esc(asset(m.trailer))}" poster="${esc(asset(m.cover))}" controls preload="none" playsinline></video><figcaption>${esc(ui("trailer"))}</figcaption></figure>` : ""}
+              ${m.short ? `<figure class="vid vid-tall"><video src="${esc(asset(m.short))}" controls preload="none" playsinline></video><figcaption>${esc(ui("short_video"))}</figcaption></figure>` : ""}
             </div>
           </section>` : ""}
 
@@ -613,7 +614,7 @@
           </section>` : ""}
 
           ${(g.controls || []).length ? `<section class="g-sec rv"><h2>${esc(ui("controls"))}</h2>
-            <div class="controls">${g.controls.map(([k, v]) => `<div class="ctl"><span class="keys">${k.split(/\s+\/\s+|\s+/).filter(Boolean).map(x => `<kbd>${esc(x)}</kbd>`).join("")}</span><span>${esc(tr(v))}</span></div>`).join("")}</div>
+            <div class="controls">${g.controls.map(([k, v]) => `<div class="ctl"><span class="keys">${tr(k).split(/\s+\/\s+|\s+/).filter(Boolean).map(x => `<kbd>${esc(x)}</kbd>`).join("")}</span><span>${esc(tr(v))}</span></div>`).join("")}</div>
           </section>` : ""}
 
           ${(req.min || req.rec) ? `<section class="g-sec rv"><h2>${esc(ui("requirements"))}</h2>
@@ -622,7 +623,7 @@
             </div>
           </section>` : ""}
 
-          ${(g.credits || []).length ? `<section class="g-sec rv"><details class="credits"><summary>${esc(ui("credits"))}</summary><ul>${g.credits.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details></section>` : ""}
+          ${(g.credits || []).length ? `<section class="g-sec rv"><details class="credits"><summary>${esc(ui("credits"))}</summary><ul>${g.credits.map(c => `<li>${esc(tr(c))}</li>`).join("")}</ul></details></section>` : ""}
 
           ${others.length ? `<section class="g-sec rv"><h2>${esc(ui("more_games"))}</h2><div class="grid grid-small">${others.map((x, i) => cardHtml(x, i, false)).join("")}</div></section>` : ""}
         </div>
@@ -666,9 +667,26 @@
     if (g) openVideo(g);
   });
 
+  /* ---------- axtarış sistemləri üçün: bu səhifənin digər dillərdəki ünvanları ---------- */
+  function langLinks() {
+    if (!/^http/.test(location.protocol)) return;
+    const id = new URLSearchParams(location.search).get("id");
+    const url = l => new URL((ROOT || "./") + (l === "en" ? "" : l + "/") + (page === "game" ? "game.html" + (id ? "?id=" + encodeURIComponent(id) : "") : ""), location.href).href;
+    const add = (rel, href, hl) => {
+      const k = document.createElement("link");
+      k.rel = rel; k.href = href;
+      if (hl) k.hreflang = hl;
+      document.head.appendChild(k);
+    };
+    add("canonical", url(lang));
+    LANGS.forEach(l => add("alternate", url(l), l));
+    add("alternate", url("en"), "x-default");
+  }
+
   /* ---------- işə salma ---------- */
   function render() {
     renderChrome();
+    langLinks();
     if (page === "home") renderHome();
     if (page === "game") renderGame();
     loadCheckout();

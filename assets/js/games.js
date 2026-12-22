@@ -122,7 +122,7 @@ window.GAMES = [
 
     controls: [
       ["W A S D", { az: "Hərəkət", en: "Move", ru: "Движение" }],
-      ["Siçan / Mouse", { az: "Ətrafa baxmaq", en: "Look around", ru: "Обзор" }],
+      [{ az: "Siçan", en: "Mouse", ru: "Мышь" }, { az: "Ətrafa baxmaq", en: "Look around", ru: "Обзор" }],
       ["LMB", { az: "Atəş", en: "Fire", ru: "Огонь" }],
       ["RMB", { az: "Nişan almaq", en: "Aim", ru: "Прицел" }],
       ["Shift", { az: "Qaçmaq", en: "Sprint", ru: "Бег" }],
@@ -167,8 +167,8 @@ window.GAMES = [
       "Ceiling window and frame — Sousinho Games (Fab)",
       "Regular Tumbler — Kimberly Fuller (Fab)",
       "Megascans — Quixel (Fab)",
-      "Poly Haven 3D modelləri (CC0)",
-      "Səs effektləri — Pixabay (Pixabay License)"
+      { az: "Poly Haven 3D modelləri (CC0)", en: "Poly Haven 3D models (CC0)", ru: "3D-модели Poly Haven (CC0)" },
+      { az: "Səs effektləri — Pixabay (Pixabay License)", en: "Sound effects — Pixabay (Pixabay License)", ru: "Звуковые эффекты — Pixabay (Pixabay License)" }
     ]
   }
 

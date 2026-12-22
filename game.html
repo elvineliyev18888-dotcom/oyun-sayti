@@ -1,8 +1,29 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en" data-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- DIL -->
+  <script>
+    // Əsas ünvan ingiliscədir. Ziyarətçi Azərbaycandandırsa (və ya brauzeri azərbaycancadırsa) az/,
+    // brauzeri rusdursa ru/ səhifəsinə keçir. Menyuda seçdiyi dil həmişə üstündür.
+    (function () {
+      try {
+        var want = localStorage.getItem("lang");
+        if (!/^(az|en|ru)$/.test(want || "")) {
+          var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+            .map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
+          var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          want = list[0] === "ru" ? "ru" : (list.indexOf("az") >= 0 || zone === "Asia/Baku") ? "az" : "en";
+        }
+        if (want === "en") return;
+        // Statistika üçün: ziyarətçi haradan gəlib (TikTok, Google və s.) yönləndirmədə itməsin
+        if (document.referrer) sessionStorage.setItem("ref0", document.referrer);
+        location.replace(want + "/game.html" + location.search + location.hash);
+      } catch (e) { /* ingiliscə qalır */ }
+    })();
+  </script>
+  <!-- /DIL -->
   <!-- Google Analytics (statistika, teq GTM-NZKBKBLP) və AdSense (reklam) üçün razılıq ayarları:
        Avropada (AB, Böyük Britaniya, İsveçrə) hamısı razılıq verilənə qədər bağlıdır; digər ölkələrdə açıqdır. -->
   <script>
@@ -12,17 +33,24 @@
       region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
     gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
     gtag('js', new Date());
+    try {
+      var ref0 = sessionStorage.getItem('ref0');
+      if (ref0) { sessionStorage.removeItem('ref0'); gtag('set', { page_referrer: ref0 }); }
+    } catch (e) {}
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP"></script>
-  <!-- Google AdSense (reklam): hesab pub-9343431843248841 -->
+  <!-- REKLAM: Google AdSense, hesab pub-9343431843248841. Yalnız dəstəklənən dillərdə (ingilis, rus);
+       Google Azərbaycan dilini dəstəkləmir, ona görə az/ səhifələrində bu kod YOXDUR. -->
+  <meta name="google-adsense-account" content="ca-pub-9343431843248841">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9343431843248841" crossorigin="anonymous"></script>
-  <title>Oyun — BLACKNIGHT</title>
+  <!-- /REKLAM -->
+  <title>Game — BLACKNIGHT</title>
   <script>
     // Statistika (Google Analytics) səhifə adını erkən oxuyur: oyunun adını dərhal yazırıq
     (function () {
       var id = new URLSearchParams(location.search).get("id") || "";
-      var names = { "last-shift": "SON NÖVBƏ" };
-      if (id) document.title = (names[id] || id) + " — BLACKNIGHT";
+      var names = { "last-shift": { az: "SON NÖVBƏ", en: "LAST SHIFT", ru: "ПОСЛЕДНЯЯ СМЕНА" } };
+      if (id) document.title = ((names[id] || {})[document.documentElement.lang] || id) + " — BLACKNIGHT";
     })();
   </script>
   <meta name="theme-color" content="#05060a">
@@ -37,20 +65,20 @@
 
   <header class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="index.html" aria-label="Ana səhifə">
+      <a class="brand" href="index.html" aria-label="Home">
         <img src="assets/img/favicon.svg" alt="" class="brand-mark">
         <span class="brand-text"><span class="brand-name"></span><span class="brand-sub"></span></span>
       </a>
       <nav class="nav-links">
-        <a href="index.html#games" data-i18n="nav_games">Oyunlar</a>
-        <a href="index.html#how" data-i18n="nav_how">Necə yükləmək</a>
-        <a href="index.html#about" data-i18n="nav_about">Studiya</a>
-        <a href="index.html#faq" data-i18n="nav_faq">Suallar</a>
-        <a href="index.html#contact" data-i18n="nav_contact">Əlaqə</a>
+        <a href="index.html#games" data-i18n="nav_games">Games</a>
+        <a href="index.html#how" data-i18n="nav_how">How to download</a>
+        <a href="index.html#about" data-i18n="nav_about">Studio</a>
+        <a href="index.html#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
         <div id="lang-switch" class="lang-switch"></div>
-        <button class="nav-burger" type="button" aria-label="Menyu" aria-expanded="false"><span></span><span></span></button>
+        <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -67,12 +95,12 @@
         <p class="tagline-dyn"></p>
       </div>
       <div>
-        <h4 data-i18n="foot_nav">Keçidlər</h4>
+        <h4 data-i18n="foot_nav">Links</h4>
         <ul class="foot-links">
-          <li><a href="index.html#games" data-i18n="nav_games">Oyunlar</a></li>
-          <li><a href="index.html#how" data-i18n="nav_how">Necə yükləmək</a></li>
-          <li><a href="index.html#about" data-i18n="nav_about">Studiya</a></li>
-          <li><a href="index.html#faq" data-i18n="nav_faq">Suallar</a></li>
+          <li><a href="index.html#games" data-i18n="nav_games">Games</a></li>
+          <li><a href="index.html#how" data-i18n="nav_how">How to download</a></li>
+          <li><a href="index.html#about" data-i18n="nav_about">Studio</a></li>
+          <li><a href="index.html#faq" data-i18n="nav_faq">FAQ</a></li>
         </ul>
       </div>
       <div id="foot-follow"></div>
@@ -80,18 +108,18 @@
     <div class="container foot-bottom" id="footer-dyn"></div>
   </footer>
 
-  <button class="to-top" type="button" aria-label="Yuxarı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="to-top" type="button" aria-label="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
   <div id="video-modal" class="modal" hidden>
-    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
+    <button class="modal-x" type="button" data-close aria-label="Close">×</button>
     <div class="vm-box"></div>
   </div>
 
   <div id="lightbox" class="modal lightbox" hidden>
-    <button class="modal-x" type="button" data-close aria-label="Bağla">×</button>
-    <button class="lb-nav lb-prev" type="button" aria-label="Əvvəlki">‹</button>
+    <button class="modal-x" type="button" data-close aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous">‹</button>
     <img class="lb-img" alt="">
-    <button class="lb-nav lb-next" type="button" aria-label="Növbəti">›</button>
+    <button class="lb-nav lb-next" type="button" aria-label="Next">›</button>
     <div class="lb-count"></div>
   </div>
 

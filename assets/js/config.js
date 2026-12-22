@@ -35,8 +35,8 @@ window.SITE = {
     { name: "Discord",   url: "" }
   ],
 
-  // Dillər: ilk açılışda hansı dil seçilsin
-  defaultLang: "az",
+  // Dillər: hər dilin öz ünvanı var — / (ingilis), /az/, /ru/. Seçim index.html və game.html-in
+  // əvvəlindəki "DIL" blokundadır; az/ və ru/ səhifələrini dil_sehifeleri.py yaradır.
 
   // Giriş animasiyası:
   //  "always"  – sayta hər girişdə göstərilir
