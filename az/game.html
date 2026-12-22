@@ -15,7 +15,8 @@
     gtag('js', new Date());
     try {
       var ref0 = sessionStorage.getItem('ref0');
-      if (ref0) { sessionStorage.removeItem('ref0'); gtag('set', { page_referrer: ref0 }); }
+      // dil yönləndirməsindən sonra statistikaya əsl mənbə (TikTok, Google və s.) göstərilir
+      if (ref0) { sessionStorage.removeItem('ref0'); Object.defineProperty(document, 'referrer', { configurable: true, get: function () { return ref0; } }); }
     } catch (e) {}
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP"></script>
