@@ -118,6 +118,10 @@ Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Az�
   - `file_download` — oyun ZIP-ini yükləmək üçün klik; "İstifadəçilər" sütunu — **neçə nəfər** yükləyib.
 - Rəqəmlər hesabatlarda 24–48 saata qədər gecikə bilər; "Real vaxt" dərhal göstərir.
 - Teq: `GTM-NZKBKBLP`, ölçmə kodu `G-VTF6D9V9J9` (bütün dil səhifələrinin `<head>` hissəsində).
+- **Öz girişləriniz sayılmasın:** hər telefonda və kompüterdə (hər brauzerdə ayrıca) bir dəfə
+  **blacknightgames.com/?sayma=1** açın. Yaşıl qeyd çıxır: "Bu brauzerdən girişlər artıq sayılmır".
+  Geri qaytarmaq: `blacknightgames.com/?sayma=0`. Brauzerin yaddaşı silinsə, linki yenidən açmaq lazımdır.
+  Köhnə rəqəmlər dəyişmir; GitHub-un yükləmə sayına təsir etmir. Kompüterdəki sınaq (localhost) da sayılmır.
 - AB, Böyük Britaniya və İsveçrədə statistika cookie-siz sayılır.
   Saytın aşağısında 3 dildə qısa qeyd var.
 

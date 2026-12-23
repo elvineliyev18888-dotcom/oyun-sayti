@@ -19,7 +19,34 @@
       if (ref0) { sessionStorage.removeItem('ref0'); Object.defineProperty(document, 'referrer', { configurable: true, get: function () { return ref0; } }); }
     } catch (e) {}
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP"></script>
+  <script>
+    // ÖZ GİRİŞLƏRİMİZ SAYILMIR: blacknightgames.com/?sayma=1 bir dəfə açılan brauzer statistikaya düşmür,
+    // ?sayma=0 geri qaytarır. Kompüterdəki sınaq (localhost) da sayılmır.
+    (function () {
+      var off = !/(^|\.)blacknightgames\.com$/.test(location.hostname);
+      try {
+        var m = /[?&]sayma=([01])(&|$)/.exec(location.search);
+        if (m) {
+          if (m[1] === "1") localStorage.setItem("sayma", "1"); else localStorage.removeItem("sayma");
+          document.addEventListener("DOMContentLoaded", function () {
+            var d = document.createElement("div");
+            d.id = "sayma-qeyd";
+            d.textContent = m[1] === "1" ? "✓ Bu brauzerdən girişlər artıq sayılmır" : "Bu brauzerdən girişlər yenə sayılır";
+            d.style.cssText = "position:fixed;left:16px;right:16px;bottom:24px;max-width:420px;margin:0 auto;padding:16px;border-radius:12px;" +
+              "background:#14532d;color:#fff;font:600 16px/1.4 system-ui,sans-serif;text-align:center;z-index:2147483647";
+            document.body.appendChild(d);
+            setTimeout(function () { d.remove(); }, 12000);
+          });
+        }
+        if (localStorage.getItem("sayma") === "1") off = true;
+      } catch (e) { /* yaddaş bağlıdırsa, adi qaydada sayılır */ }
+      if (off) return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-NZKBKBLP";
+      document.head.appendChild(s);
+    })();
+  </script>
   <!-- REKLAM: Google AdSense, hesab pub-9343431843248841. Yalnız dəstəklənən dillərdə (ingilis, rus);
        Google Azərbaycan dilini dəstəkləmir, ona görə az/ səhifələrində bu kod YOXDUR. -->
   <meta name="google-adsense-account" content="ca-pub-9343431843248841">
