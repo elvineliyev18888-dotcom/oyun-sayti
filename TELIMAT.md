@@ -55,11 +55,26 @@ sonra brauzerdə `http://localhost:8123` açın.
 Link boşdursa, düymə avtomatik "Tezliklə" vəziyyətində qalır: sayt heç vaxt boş linkə aparmır.
 
 ## Oyun faylını harada saxlamaq
-Oyun qovluğu böyükdür (Son Növbə: 1.7 GB). Onu ZIP edib bunlardan birinə yükləyin, linki `downloadUrl`
-və ya `buyUrl`-a yazın:
-- **itch.io**: həm pulsuz, həm pullu oyunları saxlayır, ödənişi özü qəbul edir.
-- **GitHub Releases**: hər fayl 2 GB-a qədər, pulsuz yükləmə üçün.
-- **Google Drive / Dropbox**: pulsuz yükləmə üçün ən sadə yol.
+Oyun qovluğu böyükdür (Son Növbə: 1.7 GB), ona görə ZIP kimi ayrıca saxlanılır:
+- **Pulsuz oyun**: gizli GitHub anbarı `oyun-fayllari` + Cloudflare qapıçısı (aşağıda). Yalnız saytdakı düymədən yüklənir.
+- **Pullu oyun**: Gumroad (aşağıda).
+
+### Pulsuz yükləmə necə işləyir (yalnız saytdan)
+1. ZIP faylı **gizli** `oyun-fayllari` anbarının Releases bölməsindədir (hər fayl 2 GB-a qədər). Kənar adam anbarı görmür.
+2. Saytdakı "Pulsuz yüklə" düyməsi Cloudflare-dəki **yukle** adlı qapıçıya gedir
+   (dash.cloudflare.com → Workers & Pages → yukle; pulsuz plan, gündə 100 000 sorğu, kart lazım deyil).
+3. Qapıçı baxır: adam blacknightgames.com-dan gəlibsə, qısamüddətli yükləmə linki verir. Linki birbaşa açanı və ya
+   başqa saytdan gələni oyunun səhifəsinə göndərir.
+- Bu, link paylaşanları və GitHub-dan yükləyənləri saxlayır. Bilikli adam brauzerin göndərdiyi ünvanı saxtalaşdıra bilər,
+  ona görə **pullu oyunu belə yox, Gumroad ilə satın**.
+- Qapıçının açarı: Cloudflare → yukle → Settings → Variables and Secrets → `GITHUB_TOKEN`. GitHub-dakı adı
+  `blacknight-qapici`, yalnız `oyun-fayllari` anbarını **oxuya** bilir. Açar silinsə və ya vaxtı bitsə, yükləmə dayanır:
+  github.com/settings/personal-access-tokens səhifəsində təzəsini yaradıb Cloudflare-də əvəz edin. Açarı heç yerə yazmayın.
+- Qapıçının kodu: `oyun-fayllari` anbarında `worker.js`.
+
+Yeni pulsuz oyun və ya yeni versiya: ZIP-i `oyun-fayllari`-na yeni release kimi yükləyin, faylın nömrəsini (asset id)
+qapıçının `FILES` siyahısına əlavə edib Deploy edin, sonra `downloadUrl`-a `https://yukle.<...>.workers.dev/<yol>.zip` yazın.
+Linkin sonu `.zip` olmalıdır, yoxsa Google Analytics yükləməni saymır.
 
 ## Pullu oyun satmaq (Gumroad)
 Sayt özü kart məlumatı qəbul etmir. Ödənişi **Gumroad** aparır: alıcı "Al" düyməsini basır, Gumroad-un
@@ -92,7 +107,7 @@ Sayt Gumroad linkini özü tanıyır: düymə "Al — $5" olur, ödəniş pənc�
 oyun səhifəsində "Necə almaq" addımları və "Suallar" bölməsində alış sualları avtomatik görünür.
 Pəncərə əvəzinə Gumroad səhifəsini yeni tabda açmaq üçün `config.js`-də `checkout: "new-tab"` yazın.
 
-**Vacib:** pullu oyunun ZIP faylını GitHub Releases-ə və ya başqa açıq linkə qoymayın:
+**Vacib:** pullu oyunun ZIP faylını açıq GitHub anbarına və ya başqa açıq linkə qoymayın:
 o zaman hər kəs onu pulsuz yükləyə bilər. Fayl yalnız Gumroad-da olmalıdır.
 
 Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Azərbaycanın yerli
@@ -107,7 +122,7 @@ Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Az�
   GitHub-a hər yeni dəyişiklik göndəriləndə sayt **özü yenilənir**, bir-iki dəqiqə çəkir.
 - Porkbun-a GitHub-da yalnız bu layihəni **oxumaq** icazəsi verilib.
 - Host limiti: hər fayl ən çox 40 MB, cəmi 2 GB. Oyunların ZIP faylları hosta qoyulmur:
-  pulsuz oyunlar GitHub Releases-dən, pullu oyunlar Gumroad-dan yüklənir.
+  pulsuz oyunlar gizli GitHub anbarından (qapıçı ilə), pullu oyunlar Gumroad-dan yüklənir.
 - HTTPS sertifikatını Porkbun özü verir və yeniləyir.
 
 ## Statistika: neçə nəfər baxıb, neçə nəfər yükləyib
@@ -127,8 +142,10 @@ Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Az�
 
 **GitHub** yalnız ümumi yükləmə sayını verir (eyni adam 2 dəfə yükləsə, 2 sayılır):
 ```
-gh api repos/elvineliyev18888-dotcom/oyun-sayti/releases --jq ".[].assets[] | {name, download_count}"
+gh api repos/elvineliyev18888-dotcom/oyun-fayllari/releases --jq ".[].assets[] | {name, download_count}"
 ```
+24.12.2026-dan yükləmələr gizli `oyun-fayllari` anbarında sayılır və 0-dan başlayır. Ondan əvvəlkilər köhnə `oyun-sayti`
+anbarındadır (19; ən azı 2-si öz yoxlamamızdır).
 **Gumroad** (pullu oyunlar): gumroad.com → Sales və Analytics.
 
 ## Reklam (Google AdSense)

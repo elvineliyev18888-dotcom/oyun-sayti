@@ -98,7 +98,7 @@ window.GAMES = [
     price: 0,                        // 0 = pulsuz
     currency: "USD",
     buyUrl: "",                      // ödəniş səhifəsinin linki (Gumroad, itch.io və s.)
-    downloadUrl: "https://github.com/elvineliyev18888-dotcom/oyun-sayti/releases/download/last-shift-v1.0/LastShift_Windows_v1.0.zip", // pulsuz oyunlar üçün birbaşa yükləmə linki
+    downloadUrl: "https://yukle.elvineliyev18888.workers.dev/last-shift/LastShift_Windows_v1.0.zip", // pulsuz oyunlar üçün birbaşa yükləmə linki
 
     media: {
       cover:   "games/last-shift/cover.jpg",
