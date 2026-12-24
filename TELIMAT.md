@@ -144,8 +144,8 @@ Ehtiyat variant: itch.io ("Collected by itch.io" rejimi, pul Payoneer ilə). Az�
 ```
 gh api repos/elvineliyev18888-dotcom/oyun-fayllari/releases --jq ".[].assets[] | {name, download_count}"
 ```
-24.12.2026-dan fayl gizli `oyun-fayllari` anbarındadır. Həmin gün sınaq yükləmələrindən sonra sayğac hələ 0 göstərirdi, ona görə
-əsas rəqəm Google Analytics-dəki `file_download`-dur. Köhnə açıq faylın sayı 19-da dayanıb (ən azı 2-si öz yoxlamamızdır).
+24.12.2026-dan yükləmələr gizli `oyun-fayllari` anbarında sayılır. Sayğac gec yenilənir (bir saata qədər), ilk 10-a yaxını öz
+sınaqlarımızdır. Köhnə açıq faylın sayı 19-da dayanıb (ən azı 2-si öz yoxlamamızdır).
 **Gumroad** (pullu oyunlar): gumroad.com → Sales və Analytics.
 
 ## Reklam (Google AdSense)
